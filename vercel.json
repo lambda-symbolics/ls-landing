@@ -4,12 +4,12 @@
   "redirects": [
     {
       "source": "/autolith",
-      "destination": "https://autolith.rocks",
+      "destination": "https://autolith.org",
       "permanent": true
     },
     {
       "source": "/autolith.html",
-      "destination": "https://autolith.rocks",
+      "destination": "https://autolith.org",
       "permanent": true
     }
   ],
