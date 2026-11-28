@@ -87,4 +87,4 @@ Shell
 
 (:h2 (:id "live-s-expression-events") "Check progress and results")
 
-(:p nil "Use the exit status and the file you passed to " (:code nil "--output") " to check the result. In source builds after 0.71.1, startup progress goes to standard error. The " (:code nil "--events sexp") " option from 0.71.1 was removed from those builds.")
+(:p nil "Startup progress goes to standard error. Use the exit status and the file you passed to " (:code nil "--output") " to check the result. The " (:code nil "--events sexp") " option was removed in 0.72.0.")

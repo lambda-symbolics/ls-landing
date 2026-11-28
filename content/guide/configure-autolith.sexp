@@ -7,8 +7,8 @@
  (:li nil "Choose a value. Autolith saves durable settings in " (:code nil "preferences.sexp")
   ". Session settings last until you exit."))
 
-(:p nil "At the prompt, " (:code nil "(settings :boot-screen-seconds)") " shows the setting and "
- (:code nil "(settings :boot-screen-seconds 2)") " changes it. Pass " (:code nil "nil")
+(:p nil "At the prompt, " (:code nil "(settings :channel-idle-minutes)") " shows the setting and "
+ (:code nil "(settings :channel-idle-minutes 2)") " changes it. Pass " (:code nil "nil")
  " explicitly to turn off a switch.")
 
 (:p nil

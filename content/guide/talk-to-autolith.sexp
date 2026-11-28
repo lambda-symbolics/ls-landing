@@ -59,10 +59,9 @@ Common Lisp
   "
 ")
 
-(:p nil "Replace " (:code nil "exec:1") " in these examples with the job ID you receive:")
+(:p nil "Keep working while the job runs. The completion preview appears in the channel that started the job. If you need more detail or want to cancel, replace " (:code nil "exec:1") " with the job ID you received:")
 
 (:ul nil (:li nil "Inspect it with " (:code nil "(job.get :id \"exec:1\")") ".")
- (:li nil "Wait for it with " (:code nil "(job.wait :id \"exec:1\")") ".")
  (:li nil "Cancel it with " (:code nil "(job.cancel :id \"exec:1\")") "."))
 
 (:h3 (:id "command-errors") "Recover from a command error")
@@ -76,8 +75,8 @@ Common Lisp
 (:h3 (:id "interrupt-a-turn") "Interrupt a turn")
 
 (:ul nil
- (:li nil "Press Esc to cancel the current turn and send queued steering messages. In 0.71.1, Autolith sends the queued messages together.")
- (:li nil "In 0.71.1, press Ctrl-C to cancel the turn and pause queued work until you submit new input. Source builds after 0.71.1 use Ctrl-C to disconnect the terminal and leave the channel running."))
+ (:li nil "Press Esc to cancel the current turn and let queued steering messages proceed.")
+ (:li nil "Press Ctrl-C or Ctrl-Z to disconnect the terminal and leave the channel running. To cancel the turn before disconnecting, press Esc first."))
 
 (:h2 (:id "command-arguments") "Command arguments")
 
@@ -109,7 +108,7 @@ Common Lisp
     "
 "
     (:div (:class "sourceCode" :id "cb8" :data-org-language "lisp")
-      (:pre (:class "sourceCode commonlisp") (:code (:class "sourceCode commonlisp") (:span (:id "cb8-1") (:a (:href "#cb8-1" :aria-hidden "true" :tabindex "-1")) "(settings :boot-screen-seconds " (:span (:class "dv") "2") ")") "
+      (:pre (:class "sourceCode commonlisp") (:code (:class "sourceCode commonlisp") (:span (:id "cb8-1") (:a (:href "#cb8-1" :aria-hidden "true" :tabindex "-1")) "(settings :channel-idle-minutes " (:span (:class "dv") "2") ")") "
 " (:span (:id "cb8-2") (:a (:href "#cb8-2" :aria-hidden "true" :tabindex "-1")) "(settings :reasoning-traces-p " (:span (:class "kw") "t") ")") "
 " (:span (:id "cb8-3") (:a (:href "#cb8-3" :aria-hidden "true" :tabindex "-1")) "(settings :reasoning-traces-p " (:span (:class "kw") "nil") ")"))))
     "
@@ -314,7 +313,7 @@ Common Lisp
   (:li nil "Run " (:code (:class "verbatim") "(open)") " to pick a channel or " (:code (:class "verbatim") "(open \"ID\")") " to open it directly.")
   "
 "
-  (:li nil "Run " (:code (:class "verbatim") "(delete)") " to remove the displayed channel, or " (:code (:class "verbatim") "(delete \"ID\")") " to choose another. Confirm only if you intend to remove its history and child channels. The subtree must be idle and free of other attached clients.")
+  (:li nil "To remove another channel, highlight it in the picker, press Delete and confirm. To remove the displayed channel, run " (:code (:class "verbatim") "(delete)") ". Deletion removes the history and child channels. The channel and its children must be idle and free of other attached clients.")
   "
 ")
 

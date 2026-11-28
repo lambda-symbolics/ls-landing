@@ -5,7 +5,7 @@
 (:p nil "Ask Autolith to delegate work if you want a second pass on a change while you work on something else. For example, try "
  (:em nil "Have another agent review this diff and report any regressions. Do not edit files.") ".")
 
-(:p nil "Include the files to review and what you want back. If you want to follow the work directly, open the child channel from the sidebar.")
+(:p nil "Include the files to review and what you want back. To follow the work, open the child channel from the sidebar. To give the same child another assignment, send a message to its channel.")
 
 (:h2 (:id "update-a-child") "Change an existing child")
 
@@ -15,12 +15,12 @@
 
 (:p nil "Give each child an assignment directly. There are no role presets or separate tool grants. You can only set permissions that the parent is allowed to grant.")
 
-(:p nil "In source builds after 0.71.1, a subscription wakes your agent each time the other agent finishes its work and becomes idle. You subscribe automatically to children you create. Ask Autolith to unsubscribe if you no longer want those wakeups.")
+(:p nil "When you create a child, you subscribe to its idle notifications. Your agent gets a notification when the child finishes its work and becomes idle. Ask Autolith to unsubscribe if you no longer want those notifications.")
 
 (:h2 (:id "task-inspection-and-continuity") "Recover an interrupted job")
 
-(:p nil "Ask Autolith to check which parts of the job finished. Review any files or other changes the job produced before you ask Autolith to resume or retry it.")
+(:p nil "Ask Autolith to check which parts of the job finished. Review any files or other changes the job produced before you ask Autolith to resume or retry it. To retry a child assignment, send a new message to the child channel after reviewing its changes.")
 
 (:h2 (:id "isolated-modifying-tasks") "Keep delegated edits in a separate checkout")
 
-(:p nil "If you and another agent need to edit the same project, ask Autolith to delegate the changes in a separate Git worktree. Ask for the patch when the job finishes. Review it before you apply it to your checkout.")
+(:p nil "If you and another agent need to edit the same project, ask Autolith to delegate the changes in a separate Git worktree. Ask the child to stage any new files. Once the child is idle, ask the parent to extract a patch from the child's worktree. Review it before you apply it to your checkout.")

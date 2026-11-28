@@ -10,7 +10,7 @@
    (truename (or *load-pathname* *compile-file-pathname*))))
 (defparameter *docs-dir* (merge-pathnames "autolith/docs/" *site-root*))
 (load (merge-pathnames "tools/docs-content.lisp" *site-root*))
-(defparameter *docs-revised* "27 November 2026")
+(defparameter *docs-revised* "28 November 2026")
 (defparameter *paper-css-url*
   (format nil "/paper.css?v=~A"
           (subseq (uiop:run-program

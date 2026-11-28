@@ -100,7 +100,7 @@ PowerShell
 
 (:p nil "For a packaged installation, run " (:code (:class "verbatim") "autolith update") " and then start Autolith again. Use " (:code (:class "verbatim") "autolith update --help") " to see the command syntax. To update and restart from a running session, enter " (:code (:class "verbatim") "(update)") ". Your original launch arguments are used for the restart. Automatic update checks run at most once every 20 hours.")
 
-(:p nil "Installers from upstream source after 0.71.1 keep the selected Unix release and up to two older installations. Close sessions from older releases before updating if those sessions still need files from their installation.")
+(:p nil "On Unix, the package installer keeps the selected release and up to two older installations. Close older sessions before updating if they still need files from an installation that may be removed.")
 
 (:p nil "For Nix, update the flake input or upgrade the package in your Nix profile. For a source installation, update the checkout and run the bootstrap command again.")
 
@@ -109,7 +109,7 @@ PowerShell
 (:ol nil
   "
 "
-  (:li nil "Install a compatible SBCL as specified in " (:code (:class "verbatim") "sbcl-minimum.version") ". Use " (:code (:class "verbatim") "AUTOLITH_SBCL") " to select a specific runtime.")
+  (:li nil "For 0.72.0, install SBCL 2.6.4 or later. Packaged builds of that release bundle SBCL 2.6.10. Use " (:code (:class "verbatim") "AUTOLITH_SBCL") " to select a specific runtime for a source build.")
   "
 "
   (:li nil "Install " (:a (:href "https://www.quicklisp.org/beta/") "Quicklisp") " under " (:code (:class "verbatim") "~/quicklisp") ", along with Rust, CMake, pkg-config, and OpenSSL. On Linux, install Bubblewrap as well.")
@@ -124,7 +124,7 @@ PowerShell
 
 (:p nil "During bootstrap, look for the progress bar. If a step fails, read the captured output and exit status below the bar.")
 
-(:p nil "For dependency commands on Ubuntu and Arch, Quicklisp setup, and the macOS OpenSSL 4 workaround, see the upstream " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/8532bc6b/docs/guide.org#source-checkout") "source installation instructions") ".")
+(:p nil "For dependency commands on Ubuntu and Arch, Quicklisp setup, and the macOS OpenSSL 4 workaround, see the upstream " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/v0.72.0/docs/guide.org#source-checkout") "source installation instructions") ".")
 
 (:p nil "Use " (:code (:class "verbatim") "--list") " to see test names, " (:code (:class "verbatim") "--suite NAME") " to select a suite, or " (:code (:class "verbatim") "--test NAME") " to select one test. You can repeat the selectors. For example:")
 

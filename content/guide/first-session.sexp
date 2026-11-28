@@ -33,7 +33,7 @@
 (:ol nil
   "
 "
-  (:li nil "Open a channel. At the boot screen, press Space or Enter to start the tour. To go straight to the prompt, press Esc or start typing. Typed and pasted text is kept in the prompt.")
+  (:li nil "Open a channel. When the boot screen says the channel is ready, press Space to start the tour. To go straight to the prompt, press Esc or start typing. The prompt keeps the text you type or paste.")
   "
 "
   (:li nil "Try the exercises on the prompt, " (:code (:class "verbatim") "(help)") ", background Lisp, and " (:code (:class "verbatim") "(settings)") ". Edit the exercise input and press Enter to submit it.")
@@ -53,19 +53,10 @@
   "
 ")
 
-(:p nil "On later launches, you see only new or revised lessons. Enter " (:code (:class "verbatim") "(onboard)") " to replay the full tour. To disable the automatic tour, enter " (:code (:class "verbatim") "(settings :onboarding-p nil)") " or set " (:code (:class "verbatim") "AUTOLITH_ONBOARDING") " to " (:code (:class "verbatim") "off") ". If you disable the boot screen, you skip the opening animation.")
+(:p nil "On later launches, you see only new or revised lessons. Enter " (:code (:class "verbatim") "(onboard)") " to replay the full tour. To disable the automatic tour, enter " (:code (:class "verbatim") "(settings :onboarding-p nil)") " or set " (:code (:class "verbatim") "AUTOLITH_ONBOARDING") " to " (:code (:class "verbatim") "off") ".")
 
 (:h2 (:id "boot-screen") "Boot screen")
 
-(:ul nil
-  "
-"
-  (:li nil "To skip " (:em nil "the wait") ", use " (:code (:class "verbatim") "(setf (config :boot-screen-linger-p) nil)") " or set " (:code (:class "verbatim") "AUTOLITH_BOOT_LINGER") " to " (:code (:class "verbatim") "off") " for one launch.")
-  "
-"
-  (:li nil "To change the direct-session animation from 3.5 seconds, set " (:code (:class "verbatim") ":boot-screen-seconds") " or " (:code (:class "verbatim") "AUTOLITH_BOOT_DURATION") ". A hosted channel shows actual progress and does not replay the animation.")
-  "
-"
-  (:li nil "To skip " (:em nil "the boot screen") ", use " (:code (:class "verbatim") "(setf (config :boot-screen-p) nil)") " or set " (:code (:class "verbatim") "AUTOLITH_BOOT_SCREEN") " to " (:code (:class "verbatim") "off") ". See " (:code (:class "verbatim") "(settings)") " for these options.")
-  "
-")
+(:p nil "The boot screen shows the Autolith and SBCL versions and reports startup progress. By default, both " (:code nil "autolith") " and " (:code nil "autolith open") " wait for Space when ready.")
+
+(:p nil "To continue as soon as the channel is ready, use " (:code nil "(settings :boot-screen-linger-p nil)") " or set " (:code nil "AUTOLITH_BOOT_LINGER") " to " (:code nil "off") " for one launch.")

@@ -49,11 +49,7 @@ Common Lisp
      "
 "
      (:span (:id "cb38-8") (:a (:href "#cb38-8" :aria-hidden "true" :tabindex "-1"))
-      "     :terminal-behavior :shared")
-     "
-"
-     (:span (:id "cb38-9") (:a (:href "#cb38-9" :aria-hidden "true" :tabindex "-1"))
-      "     :callable          " (:span (:class "kw") "t") ")")
+      "     :terminal-behavior :shared)")
      "
 "
      (:span (:id "cb38-10") (:a (:href "#cb38-10" :aria-hidden "true" :tabindex "-1"))
@@ -76,13 +72,11 @@ Common Lisp
 (:p nil "After restarting, run " (:code nil "(help 'my-version)")
  " to check the help for the command.")
 
-(:p nil "Keep " (:code nil ":callable t") " for Autolith 0.71.1. In source builds after 0.71.1, leave out that line and close the options list after " (:code nil ":terminal-behavior :shared") ".")
-
 (:h2 (:id "executable-skills") "Load a skill")
 
 (:p nil "If you have a skill that you want to use, ask Autolith to load it by name. Include the task you want to do with it.")
 
-(:p nil "For a project skill, put " (:code nil "SKILL.md") " or " (:code nil "SKILL.sexp") " in " (:code nil ".autolith/skills/NAME/") ". In " (:code nil "SKILL.md") ", set " (:code nil "name") " to the directory name and give the skill a " (:code nil "description") ". Put the instructions below the YAML frontmatter. Autolith 0.71.1 ignores fields it does not recognise in either format.")
+(:p nil "For a project skill, put " (:code nil "SKILL.md") " or " (:code nil "SKILL.sexp") " in " (:code nil ".autolith/skills/NAME/") ". In " (:code nil "SKILL.md") ", set " (:code nil "name") " to the directory name and give the skill a " (:code nil "description") ". Put the instructions below the YAML frontmatter.")
 
 (:p nil "Read the " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/master/docs/skills.org") "skill authoring guide") " for the two formats and the other places to install a skill.")
 

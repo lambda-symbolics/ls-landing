@@ -30,12 +30,12 @@ Common Lisp
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>? (<span class="kw">progn</span> (<span class="kw">sleep</span> <span class="dv">10</span>) (<span class="kw">values</span> :finished <span class="dv">42</span>))</span></code></pre></div>
 </div>
 </div>
-<p>Replace <code>exec:1</code> in these examples with the job ID you receive:</p>
-<ul><li>Inspect it with <code>(job.get :id "exec:1")</code>.</li><li>Wait for it with <code>(job.wait :id "exec:1")</code>.</li><li>Cancel it with <code>(job.cancel :id "exec:1")</code>.</li></ul>
+<p>Keep working while the job runs. The completion preview appears in the channel that started the job. If you need more detail or want to cancel, replace <code>exec:1</code> with the job ID you received:</p>
+<ul><li>Inspect it with <code>(job.get :id "exec:1")</code>.</li><li>Cancel it with <code>(job.cancel :id "exec:1")</code>.</li></ul>
 <h3 id="command-errors">Recover from a command error</h3>
 <ol><li>Choose <strong>Ask Autolith why this failed</strong> in the restart picker.</li><li>Review the proposed recovery before you choose a restart. A retry does not undo earlier effects.</li><li>Press Escape to return to the picker from diagnosis. Press Escape in the picker to abort the operation.</li></ol>
 <h3 id="interrupt-a-turn">Interrupt a turn</h3>
-<ul><li>Press Esc to cancel the current turn and send queued steering messages. In 0.71.1, Autolith sends the queued messages together.</li><li>In 0.71.1, press Ctrl-C to cancel the turn and pause queued work until you submit new input. Source builds after 0.71.1 use Ctrl-C to disconnect the terminal and leave the channel running.</li></ul>
+<ul><li>Press Esc to cancel the current turn and let queued steering messages proceed.</li><li>Press Ctrl-C or Ctrl-Z to disconnect the terminal and leave the channel running. To cancel the turn before disconnecting, press Esc first.</li></ul>
 <h2 id="command-arguments">Command arguments</h2>
 <p>Pass Lisp values directly to commands:</p>
 <ul>
@@ -48,7 +48,7 @@ Common Lisp
 Common Lisp
 </div>
 <div class="window-body">
-<div class="sourceCode" id="cb8" data-org-language="lisp"><pre class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(settings :boot-screen-seconds <span class="dv">2</span>)</span>
+<div class="sourceCode" id="cb8" data-org-language="lisp"><pre class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(settings :channel-idle-minutes <span class="dv">2</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>(settings :reasoning-traces-p <span class="kw">t</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>(settings :reasoning-traces-p <span class="kw">nil</span>)</span></code></pre></div>
 </div>
@@ -136,7 +136,7 @@ Common Lisp
 <ul>
 <li>Run <code class="verbatim">(channel-id)</code> to find the stable ID of the current channel.</li>
 <li>Run <code class="verbatim">(open)</code> to pick a channel or <code class="verbatim">(open "ID")</code> to open it directly.</li>
-<li>Run <code class="verbatim">(delete)</code> to remove the displayed channel, or <code class="verbatim">(delete "ID")</code> to choose another. Confirm only if you intend to remove its history and child channels. The subtree must be idle and free of other attached clients.</li>
+<li>To remove another channel, highlight it in the picker, press Delete and confirm. To remove the displayed channel, run <code class="verbatim">(delete)</code>. Deletion removes the history and child channels. The channel and its children must be idle and free of other attached clients.</li>
 </ul>
 <p>Open an existing channel to return to the transcript and any retained jobs.</p>
 <h2 id="usage">Usage</h2>
@@ -276,4 +276,4 @@ Common Lisp
 <ul><li>Type <code>@researcher please check this</code> to send a copy of a message to that participant.</li><li>Use <code>(tell "ID" "text")</code> to send a message directly.</li></ul>
 <p>Open <code>(open "inbox")</code> to read messages addressed to you. Use the link in a notice to jump to the source channel.</p>
 <nav class="docs-pager" aria-label="Guide chapters"><div class="docs-pager-cell"><span class="docs-pager-label">Previous</span><a href="/autolith/docs/first-session">First session</a></div><div class="docs-pager-cell docs-pager-cell--next"><span class="docs-pager-label">Next</span><a href="/autolith/docs/configure-autolith">Configure Autolith</a></div></nav></div><aside class="doc-contents"><div class="window"><div class="window-titlebar">Contents</div><div class="window-body"><ol class="toc-list"><li><a href="/autolith/docs/install-update-and-uninstall"><span class="toc-number">1</span>Install, update, and uninstall</a></li><li><a href="/autolith/docs/first-session"><span class="toc-number">2</span>First session</a></li><li><span class="toc-current"><span class="toc-number">3</span>Talk to Autolith</span></li><li><a href="/autolith/docs/configure-autolith"><span class="toc-number">4</span>Configure Autolith</a></li><li><a href="/autolith/docs/models-and-providers"><span class="toc-number">5</span>Models and providers</a></li><li><a href="/autolith/docs/run-a-local-model"><span class="toc-number">6</span>Run a local model with Ollama</a></li><li><a href="/autolith/docs/manage-context"><span class="toc-number">7</span>Manage context</a></li><li><a href="/autolith/docs/connect-development-tools"><span class="toc-number">8</span>Connect development tools</a></li><li><a href="/autolith/docs/customise-autolith"><span class="toc-number">9</span>Customise commands, skills and Lisp</a></li><li><a href="/autolith/docs/manage-tasks"><span class="toc-number">10</span>Manage delegated tasks and jobs</a></li><li><a href="/autolith/docs/goals-and-verified-missions"><span class="toc-number">11</span>Goals and verified missions</a></li><li><a href="/autolith/docs/editor-sessions-over-acp"><span class="toc-number">12</span>Editor sessions over ACP</a></li><li><a href="/autolith/docs/emacs-and-sly"><span class="toc-number">13</span>Emacs and sly</a></li><li><a href="/autolith/docs/non-interactive-jobs"><span class="toc-number">14</span>Non-interactive jobs</a></li><li><a href="/autolith/docs/generations-and-recovery"><span class="toc-number">15</span>Generations and recovery</a></li></ol></div></div></aside></div></main>
-<footer class="shell"><div class="colophon"><p>© 2026 Lambda Symbolics OÜ · <a href="/lukas">me</a></p><p>Autolith docs · Revised 27 November 2026</p></div></footer></body></html>
+<footer class="shell"><div class="colophon"><p>© 2026 Lambda Symbolics OÜ · <a href="/lukas">me</a></p><p>Autolith docs · Revised 28 November 2026</p></div></footer></body></html>
