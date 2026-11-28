@@ -7,6 +7,16 @@
 
 (:p nil "Include the files to review and what you want back. If you want to follow the work directly, open the child channel from the sidebar.")
 
+(:h2 (:id "update-a-child") "Change an existing child")
+
+(:p nil "Wait until the child is idle, then ask Autolith to change the model, reasoning effort or permission mode for future turns. For example, try "
+ (:em nil "Set the review child to low reasoning effort and ask before running commands.")
+ " You can do this without recreating the child or losing the conversation.")
+
+(:p nil "Give each child an assignment directly. There are no role presets or separate tool grants. You can only set permissions that the parent is allowed to grant.")
+
+(:p nil "In source builds after 0.71.1, a subscription wakes your agent each time the other agent finishes its work and becomes idle. You subscribe automatically to children you create. Ask Autolith to unsubscribe if you no longer want those wakeups.")
+
 (:h2 (:id "task-inspection-and-continuity") "Recover an interrupted job")
 
 (:p nil "Ask Autolith to check which parts of the job finished. Review any files or other changes the job produced before you ask Autolith to resume or retry it.")

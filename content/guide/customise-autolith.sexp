@@ -76,9 +76,28 @@ Common Lisp
 (:p nil "After restarting, run " (:code nil "(help 'my-version)")
  " to check the help for the command.")
 
+(:p nil "Keep " (:code nil ":callable t") " for Autolith 0.71.1. In source builds after 0.71.1, leave out that line and close the options list after " (:code nil ":terminal-behavior :shared") ".")
+
 (:h2 (:id "executable-skills") "Load a skill")
 
 (:p nil "If you have a skill that you want to use, ask Autolith to load it by name. Include the task you want to do with it.")
+
+(:p nil "For a project skill, put " (:code nil "SKILL.md") " or " (:code nil "SKILL.sexp") " in " (:code nil ".autolith/skills/NAME/") ". In " (:code nil "SKILL.md") ", set " (:code nil "name") " to the directory name and give the skill a " (:code nil "description") ". Put the instructions below the YAML frontmatter. Autolith 0.71.1 ignores fields it does not recognise in either format.")
+
+(:p nil "Read the " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/master/docs/skills.org") "skill authoring guide") " for the two formats and the other places to install a skill.")
+
+(:h2 (:id "procedures") "Save a reusable Lisp procedure")
+
+(:p nil "Ask Autolith to define a procedure if you repeat the same work in a workspace. For example, try "
+ (:em nil "Define a procedure named read-report that takes a file and reads it with resource.read.")
+ " Autolith stores a Lisp function with keyword arguments using " (:code nil "procedure.define") ".")
+
+(:ul nil
+ (:li nil "Enter " (:code nil "(procedures)") " to list the active procedures and their arguments.")
+ (:li nil "Enter " (:code nil "(run-procedure \"read-report\" :file \"reports/q3.org\")") " to run the example. Tool calls use the approvals of the current conversation.")
+ (:li nil "Enter " (:code nil "(retire-procedure \"read-report\")") " to stop using it."))
+
+(:p nil "If you used learned procedures before 0.70.0, ask Autolith to redefine them as Lisp procedures.")
 
 (:h2 (:id "live-definitions") "Change a live definition")
 

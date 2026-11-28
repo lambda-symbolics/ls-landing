@@ -65,6 +65,8 @@ Shell
   "
 ")
 
+(:p nil "On Apple silicon, use the native ARM64 release even if you run the installer from a Rosetta shell.")
+
 (:p nil "Make sure that " (:code (:class "verbatim") "~/.local/bin") " is on your " (:code (:class "verbatim") "PATH") " if you use the default command location. Install OpenSSL before running the script. On Linux, also install Bubblewrap (" (:code (:class "verbatim") "bwrap") ") for filesystem and network isolation.")
 
 (:h2 (:id "windows") "Windows")
@@ -98,6 +100,8 @@ PowerShell
 
 (:p nil "For a packaged installation, run " (:code (:class "verbatim") "autolith update") " and then start Autolith again. Use " (:code (:class "verbatim") "autolith update --help") " to see the command syntax. To update and restart from a running session, enter " (:code (:class "verbatim") "(update)") ". Your original launch arguments are used for the restart. Automatic update checks run at most once every 20 hours.")
 
+(:p nil "Installers from upstream source after 0.71.1 keep the selected Unix release and up to two older installations. Close sessions from older releases before updating if those sessions still need files from their installation.")
+
 (:p nil "For Nix, update the flake input or upgrade the package in your Nix profile. For a source installation, update the checkout and run the bootstrap command again.")
 
 (:h2 (:id "source-checkout") "Source checkout")
@@ -117,6 +121,10 @@ PowerShell
   (:li nil "Start Autolith with " (:code (:class "verbatim") "./bin/autolith") ". To run it from other directories, link " (:code (:class "verbatim") "bin/autolith") " into a directory on your " (:code (:class "verbatim") "PATH") ".")
   "
 ")
+
+(:p nil "During bootstrap, look for the progress bar. If a step fails, read the captured output and exit status below the bar.")
+
+(:p nil "For dependency commands on Ubuntu and Arch, Quicklisp setup, and the macOS OpenSSL 4 workaround, see the upstream " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/8532bc6b/docs/guide.org#source-checkout") "source installation instructions") ".")
 
 (:p nil "Use " (:code (:class "verbatim") "--list") " to see test names, " (:code (:class "verbatim") "--suite NAME") " to select a suite, or " (:code (:class "verbatim") "--test NAME") " to select one test. You can repeat the selectors. For example:")
 

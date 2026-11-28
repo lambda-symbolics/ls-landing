@@ -35,6 +35,16 @@
   " files, from the outermost directory to the nearest one.")
  (:li nil "Your personal " (:code nil "init.lisp") "."))
 
+(:h2 (:id "project-instructions") "Project instructions and adaptation notes")
+
+(:p nil "Put project instructions in " (:code nil "AGENTS.md") ". Autolith reads these files from the project root down to the current working directory. Instructions in deeper directories refine the ones above them.")
+
+(:p nil "Use " (:code nil "AUTOLITH.org") " at the project root to record a project-specific adaptation. Describe the problem, the change, how you checked it, and when to remove it. Autolith includes these notes in model requests. Instructions in " (:code nil "AGENTS.md") " take precedence.")
+
+(:h2 (:id "folder-blacklist") "Exclude folders from native tool access")
+
+(:p nil "Set " (:code nil "*tool-path-blacklist*") " in trusted " (:code nil "init.lisp") " to a list of absolute or home-relative directories. The restriction applies to native tool path arguments even in full-access sessions. Use operating-system restrictions if you also need to confine shell commands, Lisp code, indexed search or MCP servers.")
+
 (:h2 (:id "configuration-topics") "Configure a feature")
 
 (:ul nil

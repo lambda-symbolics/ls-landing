@@ -6,7 +6,7 @@
   (:li nil (:strong nil "Connect a model provider.") " To use ChatGPT, run " (:code (:class "verbatim") "autolith auth chatgpt") " and follow the prompts. If you use " (:code (:class "verbatim") "nix run") ", run " (:code (:class "verbatim") "nix run github:lambda-symbolics/autolith -- auth chatgpt") " instead. You can also " (:a (:href "/autolith/docs/run-a-local-model") "run a local model with Ollama") ".")
   "
 "
-  (:li nil (:strong nil "Open a channel.") " Run " (:code (:class "verbatim") "autolith") " or " (:code (:class "verbatim") "nix run github:lambda-symbolics/autolith") " in the directory where you want to work. Select " (:code (:class "verbatim") "inbox") " or another channel in the sidebar. Use " (:code (:class "verbatim") "autolith open") " to reopen the most recent top-level channel in the workspace, or " (:code (:class "verbatim") "autolith open ID") " to open a specific channel.")
+  (:li nil (:strong nil "Open a channel.") " Run " (:code nil "autolith") " or " (:code nil "nix run github:lambda-symbolics/autolith") " in the directory where you want to work. Type a request or a Lisp form at the startup prompt to create a channel, or select a channel in the sidebar. Use " (:code nil "autolith open") " to reopen the most recent top-level channel in the workspace, or " (:code nil "autolith open ID") " to open a specific channel.")
   "
 "
   (:li nil (:strong nil "Send your first request.") " Try " (:em nil "List the files in this workspace and tell me where to start.") " To see commands, enter " (:code (:class "verbatim") "(help)") " in the same prompt.")

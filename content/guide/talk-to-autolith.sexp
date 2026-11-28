@@ -75,8 +75,9 @@ Common Lisp
 
 (:h3 (:id "interrupt-a-turn") "Interrupt a turn")
 
-(:ul nil (:li nil "Press Escape to cancel the turn and allow queued input to proceed.")
- (:li nil "Press Ctrl-C to cancel the turn and pause queued work until you submit new input."))
+(:ul nil
+ (:li nil "Press Esc to cancel the current turn and send queued steering messages. In 0.71.1, Autolith sends the queued messages together.")
+ (:li nil "In 0.71.1, press Ctrl-C to cancel the turn and pause queued work until you submit new input. Source builds after 0.71.1 use Ctrl-C to disconnect the terminal and leave the channel running."))
 
 (:h2 (:id "command-arguments") "Command arguments")
 
@@ -370,7 +371,7 @@ Shell
 
 (:p nil "Without a target, " (:code (:class "verbatim") "autolith open") " opens the last changed top-level channel in the current workspace or creates one if there is none. Use " (:code (:class "verbatim") "autolith new") " for a fresh channel; add " (:code (:class "verbatim") "-d") " or " (:code (:class "verbatim") "--detached") " to create it without attaching. To open it later, use the printed " (:code (:class "verbatim") "autolith open ID") " command. Only one terminal can control a channel. Use " (:code (:class "verbatim") "--read-only") " to observe from another terminal.")
 
-(:p nil "Inside Autolith, use " (:code (:class "verbatim") "(open \"ID\")") " to switch channels. Use " (:code (:class "verbatim") "(detach)") " or Ctrl-Z to disconnect the terminal and leave work running. Use " (:code (:class "verbatim") "(exit)") " to end the channel. To stop " (:strong nil "all") " channels and their server, use " (:code (:class "verbatim") "autolith stop") " from the OS shell or " (:code (:class "verbatim") "(stop-server)") " from Autolith. Updating or rolling back also stops the shared server.")
+(:p nil "Inside Autolith, use " (:code nil "(open \"ID\")") " to switch channels. Use " (:code nil "(exit)") " or Ctrl-Z to disconnect the terminal and leave work running. To stop all channels and their server, run " (:code nil "autolith stop") " from the shell or " (:code nil "(stop-server)") " from Autolith. Updating or rolling back also stops the shared server.")
 
 (:h3 (:id "checkpoints-and-launch-options") "Checkpoints and launch options")
 

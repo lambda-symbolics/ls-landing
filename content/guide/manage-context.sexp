@@ -13,16 +13,11 @@
   " to inspect the threshold. The default is 80% of the context window.")
  (:li nil "Read the transcript if you need the exact text of earlier messages or tool results."))
 
-(:h2 (:id "context") "Save a recurring correction")
+(:h2 (:id "context") "Save an instruction for future conversations")
 
-(:p nil "If you find yourself giving Autolith the same correction, save it for later conversations.")
-
-(:ol nil
- (:li nil "Run " (:code nil "(complain \"Your explanations are too long. Give the result first.\")")
-  ".")
- (:li nil
-  "Review the suggested instruction and the text that triggers it. Edit either one if needed.")
- (:li nil "Save it for the current workspace or for all workspaces."))
+(:p nil "Put recurring project instructions in " (:code nil "AGENTS.md")
+ ". For example, add ‘Give the result first’ if you want concise reports for this project. See "
+ (:a (:href "/autolith/docs/configure-autolith#project-instructions") "Project instructions and adaptation notes") ".")
 
 (:h2 (:id "output-limits-and-admission") "Set token limits")
 

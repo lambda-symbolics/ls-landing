@@ -54,6 +54,6 @@ Emacs Lisp
 
 (:p nil "If you enable Emacs access, you can ask Autolith to review the selected region or edit an open buffer, including unsaved text. Review the edits in Emacs and save or undo them there. Access outside the workspace and source roots requires approval.")
 
-(:p nil "Slynk listens on " (:code (:class "verbatim") "127.0.0.1") " only. Like ordinary sly, it has no authentication beyond the optional " (:code (:class "verbatim") "~/.sly-secret") ". Anyone who can reach loopback on this machine can evaluate in the image. Your code shares the agent's heap: a fatal error or " (:code (:class "verbatim") "(sb-ext:exit)") " ends the session, which recovers like any crash.")
+(:p nil "Slynk listens on " (:code nil "127.0.0.1") " only. Like ordinary sly, it has no authentication beyond the optional " (:code nil "~/.sly-secret") ". Anyone who can reach loopback on this machine can evaluate in the image. Your code shares the agent’s heap. If it causes a fatal error, see " (:a (:href "/autolith/docs/generations-and-recovery#recover-from-a-crash") "Recover from a crash") ".")
 
 (:p nil "Slynk's debugger and output hooks stay off for Autolith's own threads, so your REPL sees only your evaluations. A checkpoint stops Slynk and closes sly connections, then restarts Slynk on the same port. Reconnect with " (:code (:class "verbatim") "M-x autolith-ide-reconnect") ". A checkpoint waits for in-flight sly evaluations and fails if they exceed the shutdown timeout.")

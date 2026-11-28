@@ -53,3 +53,5 @@
   (:code nil "autolith auth PROVIDER") ". If both are set, Autolith uses the environment variable.")
  (:li nil "Run " (:code nil "(models :provider \"PROVIDER\")")
   " to refresh the catalog. Select a model with " (:code nil "(model \"PROVIDER/MODEL\")") "."))
+
+(:p nil "Use " (:code nil ":headers") " for fixed, non-secret HTTP headers. If your backend routes requests by session, pass " (:code nil ":request-headers") " a function that takes the conversation and returns an association list of header names and values. Use " (:code nil "(conversation-identifier conversation)") " for a session ID that is stable across resume and compaction. Per-request headers replace matching fixed headers. Model discovery uses the fixed headers.")

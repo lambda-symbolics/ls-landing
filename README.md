@@ -71,9 +71,11 @@ files and their regenerated pages together.
 sbcl --non-interactive --load tools/make-docs.lisp --eval '(make-docs)'
 ```
 
-The site copy was imported from Autolith's `docs/guide.org` at `175b72a8`.
-To review a future upstream guide, use Pandoc and Python to import it into an
-empty directory, then merge the changes you want into `content/guide/`:
+The site copy was originally imported from Autolith's `docs/guide.org` at
+`175b72a8`. It was reviewed against release `v0.71.1` and upstream `master`
+at `8532bc6b`. Mark differences specific to newer source builds until they are
+released. To review a future upstream guide, use Pandoc and Python to import it
+into an empty directory, then merge the relevant changes into `content/guide/`:
 
 ```bash
 python3 tools/import-docs.py /path/to/autolith/docs/guide.org /path/to/new-import

@@ -10,6 +10,8 @@
  (:li nil "Run " (:code nil "(goal :pause)") " to pause, " (:code nil "(goal :resume)")
   " to continue, or " (:code nil "(goal :clear)") " to clear the goal."))
 
+(:p nil "Autolith verifies a goal after the agent includes " (:code nil "[GOAL-COMPLETE]") " in its final reply and all work for the goal has finished.")
+
 (:h2 (:id "start-a-mission") "Start and verify a mission")
 
 (:ol nil

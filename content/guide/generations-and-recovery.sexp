@@ -36,10 +36,9 @@ Shell
 
 (:h2 (:id "recover-from-a-crash") "Recover from a crash")
 
-(:p nil
- "If Autolith resumes after a crash, read the diagnosis before asking it to retry the interrupted work.")
+(:p nil "In 0.71.1, if Autolith restarts into a recovery session, read the diagnosis before retrying the interrupted work. Source builds after 0.71.1 exit after a fatal failure. If a crash report was saved, the terminal shows the path.")
 
-(:p nil "To start a rescue session yourself, use:")
+(:p nil "If Autolith fails to start or becomes unstable after self-modification, reopen the conversation in pristine mode:")
 
 (:div (:class "window code-window")
   "
