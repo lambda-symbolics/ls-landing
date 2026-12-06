@@ -59,7 +59,7 @@ def main():
 
     draw.text((MARGIN, 345), "Education and computer science.", font=lede_font, fill=INK)
 
-    meta = "lambda-symbolics.com · Hiisi · ClankerMails · Per aspera ad astra"
+    meta = "lambda-symbolics.com · ClankerMails · Per aspera ad astra"
     draw.text((MARGIN, HEIGHT - MARGIN - 30), meta, font=meta_font, fill=INK)
 
     out = ROOT / "og.png"
