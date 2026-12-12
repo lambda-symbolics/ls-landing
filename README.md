@@ -71,14 +71,15 @@ files and their regenerated pages together.
 sbcl --non-interactive --load tools/make-docs.lisp --eval '(make-docs)'
 ```
 
-The site copy was originally imported from Autolith's `docs/guide.org` at
-`175b72a8`. It was reviewed against release `v0.72.0` (`7d5c0204`). Mark
-changes that only apply to unreleased source builds. To review a future
-upstream guide, use Pandoc and Python to import it
-into an empty directory, then merge the relevant changes into `content/guide/`:
+The site copy was originally imported from `docs/guide.org` at `175b72a8`.
+The last review covered [Autolith at `9785de11`](https://github.com/lambda-symbolics/autolith/commit/9785de11af799d1a23286a3282e8067ad2cf0b3d).
+For the next review, compare the changes in `docs/clanker-guide.org` and
+`docs/releases/` since that commit. To compare the chapter sources, import
+the upstream guide into an empty directory, then merge the relevant changes
+into `content/guide/`:
 
 ```bash
-python3 tools/import-docs.py /path/to/autolith/docs/guide.org /path/to/new-import
+python3 tools/import-docs.py /path/to/autolith/docs/clanker-guide.org /path/to/new-import
 ```
 
 Check window shadow clearance at desktop and mobile widths with Chromium, and
