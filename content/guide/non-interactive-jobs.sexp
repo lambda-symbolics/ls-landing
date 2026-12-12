@@ -4,6 +4,8 @@
  (:code nil "--input FILE") " or " (:code nil "--prompt TEXT") ". Set the path for the result with "
  (:code nil "--output") ".")
 
+(:p nil "On a fresh CI runner, set " (:code nil "AUTOLITH_MODEL") " to a " (:code nil "PROVIDER/MODEL") " ID or pass " (:code nil "--model PROVIDER/MODEL") " before " (:code nil "run-job") ". Supply the credentials for that " (:a (:href "/autolith/docs/models-and-providers#model-catalogs-and-sign-in") "provider") " through your CI secret store.")
+
 (:div (:class "window code-window")
   "
 "
