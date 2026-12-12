@@ -25,7 +25,18 @@ Shell
 
 (:p nil "You can pass Autolith arguments after " (:code (:class "verbatim") "--") ". To get a command on your " (:code (:class "verbatim") "PATH") ", use " (:code (:class "verbatim") "nix profile install github:lambda-symbolics/autolith") ".")
 
-(:p nil "Nix supports x86-64 and ARM64 Linux and Apple silicon macOS. On first launch, the images are built under " (:code (:class "verbatim") "${XDG_DATA_HOME:-~/.local/share}/autolith/nix/images/") ".")
+(:p nil "Nix supports x86-64 and ARM64 Linux and Apple silicon macOS. The package includes both the active image and the pristine recovery image.")
+
+(:h2 (:id "homebrew") "Homebrew on macOS")
+
+(:p nil "Add the Autolith tap once, then install Autolith:")
+
+(:div (:class "window code-window")
+ (:div (:class "window-titlebar") "Shell")
+ (:div (:class "window-body")
+  (:pre (:class "sourceCode bash") (:code (:class "sourceCode bash")
+   "brew tap lambda-symbolics/autolith https://github.com/lambda-symbolics/autolith
+brew install autolith"))))
 
 (:h2 (:id "linux-binary-release") "Linux, macOS, and BSD")
 
@@ -98,18 +109,26 @@ PowerShell
 
 (:h2 (:id "update") "Update")
 
-(:p nil "For a packaged installation, run " (:code (:class "verbatim") "autolith update") " and then start Autolith again. Use " (:code (:class "verbatim") "autolith update --help") " to see the command syntax. To update and restart from a running session, enter " (:code (:class "verbatim") "(update)") ". Your original launch arguments are used for the restart. Automatic update checks run at most once every 20 hours.")
+(:p nil "On startup, you may see a notice that a newer version is available. Automatic checks run at most once every 20 hours. Use the same installation method to update:")
+
+(:ul nil
+ (:li nil (:strong nil "Binary release.") " Run " (:code nil "autolith update") " and start Autolith again. In a session, enter " (:code nil "(update)") " to restart with the original arguments.")
+ (:li nil (:strong nil "Homebrew.") " Run " (:code nil "brew upgrade autolith") ".")
+ (:li nil (:strong nil "Nix.") " Update the flake input or upgrade the package in your Nix profile.")
+ (:li nil (:strong nil "Source.") " Update your checkout and run " (:code nil "./script/bootstrap") " again. If you use " (:code nil "nix develop") ", reopen the development shell instead."))
 
 (:p nil "On Unix, the package installer keeps the selected release and up to two older installations. Close older sessions before updating if they still need files from an installation that may be removed.")
 
-(:p nil "For Nix, update the flake input or upgrade the package in your Nix profile. For a source installation, update the checkout and run the bootstrap command again.")
-
 (:h2 (:id "source-checkout") "Source checkout")
+
+(:p nil "If you use Nix, run " (:code nil "nix develop") " in the checkout. The development shell includes SBCL and the compiled dependencies. You can run " (:code nil "./bin/autolith") " and " (:code nil "./script/check") " without a bootstrap step.")
+
+(:p nil "To build from source without Nix:")
 
 (:ol nil
   "
 "
-  (:li nil "For 0.72.0, install SBCL 2.6.4 or later. Packaged builds of that release bundle SBCL 2.6.10. Use " (:code (:class "verbatim") "AUTOLITH_SBCL") " to select a specific runtime for a source build.")
+  (:li nil "Install SBCL. Check the minimum version in " (:code nil "sbcl-minimum.version") " in your checkout. Set " (:code nil "AUTOLITH_SBCL") " to use a specific executable.")
   "
 "
   (:li nil "Install " (:a (:href "https://www.quicklisp.org/beta/") "Quicklisp") " under " (:code (:class "verbatim") "~/quicklisp") ", along with Rust, CMake, pkg-config, and OpenSSL. On Linux, install Bubblewrap as well.")
@@ -124,7 +143,7 @@ PowerShell
 
 (:p nil "During bootstrap, look for the progress bar. If a step fails, read the captured output and exit status below the bar.")
 
-(:p nil "For dependency commands on Ubuntu and Arch, Quicklisp setup, and the macOS OpenSSL 4 workaround, see the upstream " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/v0.72.0/docs/guide.org#source-checkout") "source installation instructions") ".")
+(:p nil "See the " (:a (:href "https://github.com/lambda-symbolics/autolith/blob/master/docs/clanker-guide.org#source-checkout") "source installation instructions") " for Quicklisp setup, package commands for Ubuntu and Arch, and the OpenSSL 4 workaround for macOS.")
 
 (:p nil "Use " (:code (:class "verbatim") "--list") " to see test names, " (:code (:class "verbatim") "--suite NAME") " to select a suite, or " (:code (:class "verbatim") "--test NAME") " to select one test. You can repeat the selectors. For example:")
 
@@ -176,10 +195,8 @@ Shell
   (:li nil "Stop running sessions.")
   "
 "
-  (:li nil "Run " (:code (:class "verbatim") "autolith uninstall") ". On Windows, delete the folders listed by the command. On other platforms, review the paths before confirming or pass " (:code (:class "verbatim") "--yes") " if no terminal is attached.")
-  "
-"
-  (:li nil "If you used Nix, remove Autolith from the flake or profile. If you built a checkout, delete the checkout separately.")
+  (:li nil "If you used the shell or PowerShell installer, run " (:code nil "autolith uninstall") ". On Windows, delete the folders listed by the command. On other platforms, review the paths before confirming or pass " (:code nil "--yes") " if no terminal is attached.")
+  (:li nil "For Homebrew, run " (:code nil "brew uninstall autolith") ". For Nix, remove Autolith from the flake or profile. If you built a checkout, delete the checkout separately.")
   "
 ")
 

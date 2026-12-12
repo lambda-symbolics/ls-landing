@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Install, update, and uninstall · Autolith docs · Lambda Symbolics OÜ</title><meta name="description" content="Install, update, and uninstall">
-<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/install-update-and-uninstall"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=440a96d1ca3ba927ea48ec4cfa5015e8c6bcf1cfcf34c163c92ee8394871a8f4"></head>
+<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/install-update-and-uninstall"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=5de1e86bf0f0fb246c1e1de38e31ce3dc950feed914c2d6ae6c90fcdeef558f7"></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="shell"><div class="letterhead"><a class="wordmark" href="/"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a><nav class="site-nav" aria-label="Primary"><ul class="site-nav-list"><li><a href="/autolith">Autolith</a></li><li><a href="/autolith/docs">Docs</a></li><li><a href="https://github.com/lambda-symbolics/autolith">GitHub</a></li></ul></nav></div></header>
 <main id="main-content" class="shell doc-page"><nav class="docs-path" aria-label="Location"><a href="/autolith/docs">Docs</a> · Install, update, and uninstall</nav><div class="doc-body"><div class="doc-content"><h1 id="install-update-and-uninstall">Install, update, and uninstall</h1>
@@ -16,7 +16,11 @@ Shell
 </div>
 </div>
 <p>You can pass Autolith arguments after <code class="verbatim">--</code>. To get a command on your <code class="verbatim">PATH</code>, use <code class="verbatim">nix profile install github:lambda-symbolics/autolith</code>.</p>
-<p>Nix supports x86-64 and ARM64 Linux and Apple silicon macOS. On first launch, the images are built under <code class="verbatim">${XDG_DATA_HOME:-~/.local/share}/autolith/nix/images/</code>.</p>
+<p>Nix supports x86-64 and ARM64 Linux and Apple silicon macOS. The package includes both the active image and the pristine recovery image.</p>
+<h2 id="homebrew">Homebrew on macOS</h2>
+<p>Add the Autolith tap once, then install Autolith:</p>
+<div class="window code-window"><div class="window-titlebar">Shell</div><div class="window-body"><pre class="sourceCode bash"><code class="sourceCode bash">brew tap lambda-symbolics/autolith https://github.com/lambda-symbolics/autolith
+brew install autolith</code></pre></div></div>
 <h2 id="linux-binary-release">Linux, macOS, and BSD</h2>
 <p>Inspect the <a href="https://sh.lambda-symbolics.com/autolith">shell installer</a> before you run it:</p>
 <div class="window code-window">
@@ -48,18 +52,20 @@ PowerShell
 <p>Restart Windows Terminal so that you can use the updated <code class="verbatim">PATH</code>. Sandboxed commands run in an AppContainer without network access. They can write to the workspace and a private temporary directory.</p>
 <p>The SHA-256 of the release archive is verified before extraction on all platforms. See <a href="https://github.com/lambda-symbolics/autolith/blob/master/docs/release-service.org">Release service</a> for how archives are published.</p>
 <h2 id="update">Update</h2>
-<p>For a packaged installation, run <code class="verbatim">autolith update</code> and then start Autolith again. Use <code class="verbatim">autolith update --help</code> to see the command syntax. To update and restart from a running session, enter <code class="verbatim">(update)</code>. Your original launch arguments are used for the restart. Automatic update checks run at most once every 20 hours.</p>
+<p>On startup, you may see a notice that a newer version is available. Automatic checks run at most once every 20 hours. Use the same installation method to update:</p>
+<ul><li><strong>Binary release.</strong> Run <code>autolith update</code> and start Autolith again. In a session, enter <code>(update)</code> to restart with the original arguments.</li><li><strong>Homebrew.</strong> Run <code>brew upgrade autolith</code>.</li><li><strong>Nix.</strong> Update the flake input or upgrade the package in your Nix profile.</li><li><strong>Source.</strong> Update your checkout and run <code>./script/bootstrap</code> again. If you use <code>nix develop</code>, reopen the development shell instead.</li></ul>
 <p>On Unix, the package installer keeps the selected release and up to two older installations. Close older sessions before updating if they still need files from an installation that may be removed.</p>
-<p>For Nix, update the flake input or upgrade the package in your Nix profile. For a source installation, update the checkout and run the bootstrap command again.</p>
 <h2 id="source-checkout">Source checkout</h2>
+<p>If you use Nix, run <code>nix develop</code> in the checkout. The development shell includes SBCL and the compiled dependencies. You can run <code>./bin/autolith</code> and <code>./script/check</code> without a bootstrap step.</p>
+<p>To build from source without Nix:</p>
 <ol>
-<li>For 0.72.0, install SBCL 2.6.4 or later. Packaged builds of that release bundle SBCL 2.6.10. Use <code class="verbatim">AUTOLITH_SBCL</code> to select a specific runtime for a source build.</li>
+<li>Install SBCL. Check the minimum version in <code>sbcl-minimum.version</code> in your checkout. Set <code>AUTOLITH_SBCL</code> to use a specific executable.</li>
 <li>Install <a href="https://www.quicklisp.org/beta/">Quicklisp</a> under <code class="verbatim">~/quicklisp</code>, along with Rust, CMake, pkg-config, and OpenSSL. On Linux, install Bubblewrap as well.</li>
 <li>From the checkout, run <code class="verbatim">./script/bootstrap</code>. Use <code class="verbatim">./script/check</code> to check the build.</li>
 <li>Start Autolith with <code class="verbatim">./bin/autolith</code>. To run it from other directories, link <code class="verbatim">bin/autolith</code> into a directory on your <code class="verbatim">PATH</code>.</li>
 </ol>
 <p>During bootstrap, look for the progress bar. If a step fails, read the captured output and exit status below the bar.</p>
-<p>For dependency commands on Ubuntu and Arch, Quicklisp setup, and the macOS OpenSSL 4 workaround, see the upstream <a href="https://github.com/lambda-symbolics/autolith/blob/v0.72.0/docs/guide.org#source-checkout">source installation instructions</a>.</p>
+<p>See the <a href="https://github.com/lambda-symbolics/autolith/blob/master/docs/clanker-guide.org#source-checkout">source installation instructions</a> for Quicklisp setup, package commands for Ubuntu and Arch, and the OpenSSL 4 workaround for macOS.</p>
 <p>Use <code class="verbatim">--list</code> to see test names, <code class="verbatim">--suite NAME</code> to select a suite, or <code class="verbatim">--test NAME</code> to select one test. You can repeat the selectors. For example:</p>
 <div class="window code-window">
 <div class="window-titlebar">
@@ -81,8 +87,7 @@ Shell
 <h2 id="uninstall">Uninstall</h2>
 <ol>
 <li>Stop running sessions.</li>
-<li>Run <code class="verbatim">autolith uninstall</code>. On Windows, delete the folders listed by the command. On other platforms, review the paths before confirming or pass <code class="verbatim">--yes</code> if no terminal is attached.</li>
-<li>If you used Nix, remove Autolith from the flake or profile. If you built a checkout, delete the checkout separately.</li>
+<li>If you used the shell or PowerShell installer, run <code>autolith uninstall</code>. On Windows, delete the folders listed by the command. On other platforms, review the paths before confirming or pass <code>--yes</code> if no terminal is attached.</li><li>For Homebrew, run <code>brew uninstall autolith</code>. For Nix, remove Autolith from the flake or profile. If you built a checkout, delete the checkout separately.</li>
 </ol>
 <p>Uninstalling removes the program and the files it needs to run. Your conversation history, settings, credentials, and private image commits are kept.</p>
 <nav class="docs-pager" aria-label="Guide chapters"><div class="docs-pager-cell docs-pager-cell--next"><span class="docs-pager-label">Next</span><a href="/autolith/docs/first-session">First session</a></div></nav></div><aside class="doc-contents"><div class="window"><div class="window-titlebar">Contents</div><div class="window-body"><ol class="toc-list"><li><span class="toc-current"><span class="toc-number">1</span>Install, update, and uninstall</span></li><li><a href="/autolith/docs/first-session"><span class="toc-number">2</span>First session</a></li><li><a href="/autolith/docs/talk-to-autolith"><span class="toc-number">3</span>Talk to Autolith</a></li><li><a href="/autolith/docs/configure-autolith"><span class="toc-number">4</span>Configure Autolith</a></li><li><a href="/autolith/docs/models-and-providers"><span class="toc-number">5</span>Models and providers</a></li><li><a href="/autolith/docs/run-a-local-model"><span class="toc-number">6</span>Run a local model with Ollama</a></li><li><a href="/autolith/docs/manage-context"><span class="toc-number">7</span>Manage context</a></li><li><a href="/autolith/docs/connect-development-tools"><span class="toc-number">8</span>Connect development tools</a></li><li><a href="/autolith/docs/customise-autolith"><span class="toc-number">9</span>Customise commands, skills and Lisp</a></li><li><a href="/autolith/docs/manage-tasks"><span class="toc-number">10</span>Manage delegated tasks and jobs</a></li><li><a href="/autolith/docs/goals-and-verified-missions"><span class="toc-number">11</span>Goals and verified missions</a></li><li><a href="/autolith/docs/editor-sessions-over-acp"><span class="toc-number">12</span>Editor sessions over ACP</a></li><li><a href="/autolith/docs/emacs-and-sly"><span class="toc-number">13</span>Emacs and sly</a></li><li><a href="/autolith/docs/non-interactive-jobs"><span class="toc-number">14</span>Non-interactive jobs</a></li><li><a href="/autolith/docs/generations-and-recovery"><span class="toc-number">15</span>Generations and recovery</a></li></ol></div></div></aside></div></main>
