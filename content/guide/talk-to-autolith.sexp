@@ -72,11 +72,24 @@ Common Lisp
  (:li nil
   "Press Escape to return to the picker from diagnosis. Press Escape in the picker to abort the operation."))
 
+(:h3 (:id "keybindings") "Change keyboard shortcuts")
+
+(:p nil "Enter " (:code nil "(help :keybinds)") " to see the current shortcuts and action names. To use Ctrl-X instead of Ctrl-S for the channel sidebar, add " (:code nil "(setkey :toggle-sidebar \"Ctrl-X\")") " to your " (:a (:href "/autolith/docs/configure-autolith#configuration-files") "init.lisp") ". Restart the terminal client and check the shortcuts again.")
+
+(:ul nil
+ (:li nil "To use either shortcut, write " (:code nil "(setkey :toggle-sidebar '(\"Ctrl-S\" \"Ctrl-X\"))") ".")
+ (:li nil "To remove the shortcut, write " (:code nil "(setkey :toggle-sidebar nil)") ".")
+ (:li nil "If two keys produce the same terminal event, the last assignment applies to both. For example, Home and Ctrl-A share a binding."))
+
+(:p nil "By default, Home and End take you to the start and end of the current row, even if a long line wraps across several rows.")
+
 (:h3 (:id "interrupt-a-turn") "Interrupt a turn")
 
 (:ul nil
  (:li nil "Press Esc to cancel the current turn and let queued steering messages proceed.")
  (:li nil "Press Ctrl-C or Ctrl-Z to disconnect the terminal and leave the channel running. To cancel the turn before disconnecting, press Esc first."))
+
+(:p nil "To pause a goal during a turn, enter " (:code nil "(goal :pause)") ". The command runs at the next safe point, before queued messages reach the model.")
 
 (:h2 (:id "command-arguments") "Command arguments")
 
@@ -360,7 +373,7 @@ Shell
     (:div (:class "sourceCode" :id "cb19" :data-org-language "sh")
       (:pre (:class "sourceCode bash") (:code (:class "sourceCode bash") (:span (:id "cb19-1") (:a (:href "#cb19-1" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " open") "
 " (:span (:id "cb19-2") (:a (:href "#cb19-2" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " open researcher " (:span (:class "at") "--read-only")) "
-" (:span (:id "cb19-3") (:a (:href "#cb19-3" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " open /researcher/reviewer") "
+" (:span (:id "cb19-3") (:a (:href "#cb19-3" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " open :/researcher/reviewer") "
 " (:span (:id "cb19-4") (:a (:href "#cb19-4" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " new /home/al/code/project") "
 " (:span (:id "cb19-5") (:a (:href "#cb19-5" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " new /home/al/code/project " (:span (:class "at") "--detached")))))
     "
@@ -493,7 +506,7 @@ Shell
     (:div (:class "sourceCode" :id "cb20" :data-org-language "sh")
       (:pre (:class "sourceCode bash") (:code (:class "sourceCode bash") (:span (:id "cb20-1") (:a (:href "#cb20-1" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " start") "
 " (:span (:id "cb20-2") (:a (:href "#cb20-2" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " tell researcher " (:span (:class "st") "'Review the failing unit test.'")) "
-" (:span (:id "cb20-3") (:a (:href "#cb20-3" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " tell /researcher/reviewer " (:span (:class "st") "'(channel-id)'")) "
+" (:span (:id "cb20-3") (:a (:href "#cb20-3" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " tell :/researcher/reviewer " (:span (:class "st") "'(channel-id)'")) "
 " (:span (:id "cb20-4") (:a (:href "#cb20-4" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " pause researcher") "
 " (:span (:id "cb20-5") (:a (:href "#cb20-5" :aria-hidden "true" :tabindex "-1")) (:span (:class "ex") "autolith") " detach researcher"))))
     "
@@ -617,7 +630,7 @@ Shell
 
 (:h2 (:id "channels") "Channels")
 
-(:p nil "A channel has its own history and workspace. Each agent resides in one channel and can subscribe to others. You reside in " (:code (:class "verbatim") "/inbox") ", also shown as " (:strong nil "home") " in the sidebar. Viewing or controlling another channel does not move you there. Typing ordinary text in the inbox starts no agent turn.")
+(:p nil "Each channel has its own history and workspace. Each agent resides in one channel and can subscribe to others. Your home channel is " (:code nil ":/inbox") ". In the sidebar, look for " (:strong nil "home") ". You can view or control other channels from there. Ordinary text in the inbox does not start an agent turn.")
 
 (:div (:class "window code-window")
   "
@@ -634,19 +647,20 @@ Common Lisp
     (:div (:class "sourceCode" :id "cb21" :data-org-language "lisp")
       (:pre (:class "sourceCode commonlisp") (:code (:class "sourceCode commonlisp") (:span (:id "cb21-1") (:a (:href "#cb21-1" :aria-hidden "true" :tabindex "-1")) "(" (:span (:class "kw") "open") " " (:span (:class "st") "\"inbox\"") ")") "
 " (:span (:id "cb21-2") (:a (:href "#cb21-2" :aria-hidden "true" :tabindex "-1")) "(tell " (:span (:class "st") "\"@researcher\"") " " (:span (:class "st") "\"Check the release notes.\"") ")") "
-" (:span (:id "cb21-3") (:a (:href "#cb21-3" :aria-hidden "true" :tabindex "-1")) "(" (:span (:class "kw") "open") " " (:span (:class "st") "\"/researcher/reviewer\"") ")") "
-" (:span (:id "cb21-4") (:a (:href "#cb21-4" :aria-hidden "true" :tabindex "-1")) "(rename " (:span (:class "st") "\"/researcher/reviewer\"") " " (:span (:class "st") "\"critic\"") ")"))))
+" (:span (:id "cb21-3") (:a (:href "#cb21-3" :aria-hidden "true" :tabindex "-1")) "(" (:span (:class "kw") "open") " " (:span (:class "st") "\":/researcher/reviewer\"") ")") "
+" (:span (:id "cb21-4") (:a (:href "#cb21-4" :aria-hidden "true" :tabindex "-1")) "(rename " (:span (:class "st") "\":/researcher/reviewer\"") " " (:span (:class "st") "\"critic\"") ")"))))
     "
 ")
   "
 ")
 
 (:p nil "Use " (:code nil "(open)")
- " to find a channel by handle, path or ID. Use the full ID in scripts if the name may change.")
+ " to find a channel by handle, path or ID. You can also use " (:code nil "/researcher/reviewer") " for " (:code nil ":/researcher/reviewer") ". Use the full ID in scripts if the name may change.")
 
 (:ul nil
  (:li nil "Type " (:code nil "@researcher please check this")
   " to send a copy of a message to that participant.")
+  (:li nil "In the fullscreen transcript, click a recognised " (:code nil "@mention") " to open the corresponding channel.")
  (:li nil "Use " (:code nil "(tell \"ID\" \"text\")") " to send a message directly."))
 
 (:p nil "Open " (:code nil "(open \"inbox\")")
