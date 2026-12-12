@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manage context · Autolith docs · Lambda Symbolics OÜ</title><meta name="description" content="Manage context">
-<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/manage-context"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=440a96d1ca3ba927ea48ec4cfa5015e8c6bcf1cfcf34c163c92ee8394871a8f4"></head>
+<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/manage-context"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=5de1e86bf0f0fb246c1e1de38e31ce3dc950feed914c2d6ae6c90fcdeef558f7"></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="shell"><div class="letterhead"><a class="wordmark" href="/"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a><nav class="site-nav" aria-label="Primary"><ul class="site-nav-list"><li><a href="/autolith">Autolith</a></li><li><a href="/autolith/docs">Docs</a></li><li><a href="https://github.com/lambda-symbolics/autolith">GitHub</a></li></ul></nav></div></header>
 <main id="main-content" class="shell doc-page"><nav class="docs-path" aria-label="Location"><a href="/autolith/docs">Docs</a> · Manage context</nav><div class="doc-body"><div class="doc-content"><h1 id="manage-context">Manage context</h1>
@@ -10,6 +10,19 @@
 <ul><li>Run <code>(compact)</code> to make a checkpoint now. If a turn is active, Autolith waits until the turn ends.</li><li>Use <code>(settings :compaction-threshold-percent)</code> to inspect the threshold. The default is 80% of the context window.</li><li>Read the transcript if you need the exact text of earlier messages or tool results.</li></ul>
 <h2 id="context">Save an instruction for future conversations</h2>
 <p>Put recurring project instructions in <code>AGENTS.md</code>. For example, add ‘Give the result first’ if you want concise reports for this project. See <a href="/autolith/docs/configure-autolith#project-instructions">Project instructions and adaptation notes</a>.</p>
+<h2 id="facts">Save and check facts</h2>
+<p>Use facts to keep track of information that can change. For example, ask Autolith to record the minimum compiler version for your project and cite the file where you set it.</p>
+<ol><li>Enter <code>(facts)</code>. Press Tab to change scope or <code>/</code> to search. You can also search directly with <code>(facts "compiler")</code>.</li><li>Press <code>n</code> to add a fact. Use Tab to move between fields and Space to choose a scope. Choose the workspace for a project requirement. Press Enter to save.</li><li>Select a fact and press <code>e</code> to edit it or <code>d</code> to retract it.</li></ol>
+<p>To check the evidence, replace <code>ID</code> in <code>(fact "ID")</code> with the fact ID or a unique prefix. If the cited file changes, the fact may appear as <em>stale</em>. Ask Autolith to check the file again and update the fact and its evidence.</p>
+<p>In <code>(settings)</code>, choose <code>knowledge-mode</code> to control how facts are used:</p>
+<ul><li><code>active</code> records facts and supplies relevant ones to the model. This is the default.</li><li><code>passive</code> records facts without supplying them to the model.</li><li><code>off</code> stops recording facts.</li></ul>
+<h2 id="rules">Derive facts from rules</h2>
+<p>Ask Autolith to record the start of a meeting as a typed fact and define a workspace rule for your departure time. Allow 30 minutes for the trip and 10 minutes to spare.</p>
+<ol><li>Set the meeting time to 13:00. Enter <code>(rules)</code> to inspect the rule and <code>(facts)</code> to check the departure time of 12:20.</li><li>Move the meeting to 13:15. Check the facts again. The new departure time should be 12:35.</li><li>Enter <code>(why "ID")</code> with the ID of the departure time to see the rule and the facts used in the calculation.</li></ol>
+<p>Rules run locally without a model call. To correct a derived fact, change the rule or its inputs. If two facts are marked <em>conflicted</em>, compare their sources before you retract either one.</p>
+<h2 id="contracts">Require evidence before a tool call</h2>
+<p>For example, ask Autolith to propose a contract that requires a verified destination before it publishes a report. Review the tool and the required facts before you approve <code>contract.admit</code>. Once you approve the contract, the call is blocked until the facts are available.</p>
+<p>For a recurring failure, ask Autolith to save a diagnosis. For example, it can compare the configured destination with the verified one and check whether the service is reachable. Each test needs a contract that specifies what the result proves. Enter <code>(diagnoses)</code> to review the tests and their results.</p>
 <h2 id="output-limits-and-admission">Set token limits</h2>
 <p>Inspect the effective limits with <code>(status)</code>. Use <code>(settings)</code> to find settings for the active model.</p>
 <ul><li><strong>Context window.</strong> Set <code>AUTOLITH_CONTEXT_WINDOW</code> for one launch if you need to override the window.</li><li><strong>Reply length.</strong> Set <code>(settings :max-output-tokens N)</code> to cap the tokens requested for one reply. Use <code>nil</code> to clear the override.</li></ul>

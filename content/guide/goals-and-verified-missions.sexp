@@ -110,6 +110,7 @@ Common Lisp
   "
 "
   (:li nil (:strong nil "Lisp gates") " require a " (:code (:class "verbatim") ":predicate") " string. The assertion runs in the existing isolated Lisp worker.")
+  (:li nil (:strong nil "Fact gates") " require a matching " (:a (:href "/autolith/docs/manage-context#facts") "fact") ". By default, the evidence must be an undisputed observation or a statement from you. For example, use " (:code nil "(:id \"departure-known\" :kind :fact :pattern (\"event.departure\" \"review\" \"?t\"))") " to require a departure time for the review meeting.")
   "
 ")
 

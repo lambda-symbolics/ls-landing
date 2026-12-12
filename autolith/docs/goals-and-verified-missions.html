@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Goals and verified missions · Autolith docs · Lambda Symbolics OÜ</title><meta name="description" content="Goals and verified missions">
-<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/goals-and-verified-missions"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=440a96d1ca3ba927ea48ec4cfa5015e8c6bcf1cfcf34c163c92ee8394871a8f4"></head>
+<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/goals-and-verified-missions"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=5de1e86bf0f0fb246c1e1de38e31ce3dc950feed914c2d6ae6c90fcdeef558f7"></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="shell"><div class="letterhead"><a class="wordmark" href="/"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a><nav class="site-nav" aria-label="Primary"><ul class="site-nav-list"><li><a href="/autolith">Autolith</a></li><li><a href="/autolith/docs">Docs</a></li><li><a href="https://github.com/lambda-symbolics/autolith">GitHub</a></li></ul></nav></div></header>
 <main id="main-content" class="shell doc-page"><nav class="docs-path" aria-label="Location"><a href="/autolith/docs">Docs</a> · Goals and verified missions</nav><div class="doc-body"><div class="doc-content"><h1 id="goals-and-verified-missions">Goals and verified missions</h1>
@@ -51,7 +51,7 @@ Common Lisp
 <ul>
 <li><strong>Command gates</strong> use the normal shell authorization and sandbox boundary.</li>
 <li><strong>Artifact gates</strong> require <code class="verbatim">:path</code>. Set <code class="verbatim">:sha256</code> to check an expected hash.</li>
-<li><strong>Lisp gates</strong> require a <code class="verbatim">:predicate</code> string. The assertion runs in the existing isolated Lisp worker.</li>
+<li><strong>Lisp gates</strong> require a <code class="verbatim">:predicate</code> string. The assertion runs in the existing isolated Lisp worker.</li><li><strong>Fact gates</strong> require a matching <a href="/autolith/docs/manage-context#facts">fact</a>. By default, the evidence must be an undisputed observation or a statement from you. For example, use <code>(:id "departure-known" :kind :fact :pattern ("event.departure" "review" "?t"))</code> to require a departure time for the review meeting.</li>
 </ul>
 <p>Use <code>:timeout-seconds</code> and <code>:attempt-limit</code> to set the time and attempts for each check.</p>
 <p>For checks that depend on files, use <code>:deterministic-p t</code> and list all relevant files in <code>:inputs</code>. For checks that depend on remote state, run the check again after the remote state changes:</p>
