@@ -20,8 +20,7 @@
   " hostname before sign-in and subsequent launches.")
  (:li nil "For OpenCode, use " (:strong nil (:code nil "opencode-go")) " or "
   (:strong nil (:code nil "opencode-zen")) " according to your plan.")
- (:li nil "Use " (:strong nil (:code nil "gemini"))
-  " for the Gemini subscription. For Google Vertex AI, sign in with "
+ (:li nil "For Google Vertex AI, sign in with "
   (:code nil "gcloud auth application-default login") ", set "
   (:code nil "GOOGLE_CLOUD_PROJECT") " and " (:code nil "GOOGLE_CLOUD_LOCATION")
   ", then choose a model from " (:strong nil (:code nil "vertex-gemini")) " or "
