@@ -93,6 +93,18 @@ Common Lisp
 
 (:p nil "If you used learned procedures before 0.70.0, ask Autolith to redefine them as Lisp procedures.")
 
+(:h2 (:id "annealing") "Annealing")
+
+(:p nil "Annealing is a background review of work in your workspace. Autolith can turn repeated tasks into Lisp procedures and " (:a (:href "/autolith/docs/manage-context#rules") "derivation rules") ". During later reviews, it can revise or retire them.")
+
+(:p nil "Annealing is on by default. Reviews use additional model tokens. You can " (:a (:href "/autolith/docs/models-and-providers#task-models") "choose a separate model for reviews") ".")
+
+(:ul nil
+ (:li nil "Enter " (:code nil "(anneal)") " to review recent work now. Follow the blue bar in the modeline. Read the " (:code nil "◈ annealing") " entry to see what changed.")
+ (:li nil "Enter " (:code nil "(procedures)") " or " (:code nil "(rules)") " to inspect the current definitions.")
+ (:li nil "Enter " (:code nil "(settings :annealing-p nil)") " to stop recording experience and cancel any review in progress. To disable annealing at startup, set " (:code nil "AUTOLITH_ANNEALING=off") ".")
+ (:li nil "To resume reviews, unset the environment variable and enter " (:code nil "(settings :annealing-p t)") "."))
+
 (:h2 (:id "live-definitions") "Change a live definition")
 
 (:ol nil

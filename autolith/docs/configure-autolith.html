@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Configure Autolith · Autolith docs · Lambda Symbolics OÜ</title><meta name="description" content="Configure Autolith">
-<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/configure-autolith"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=440a96d1ca3ba927ea48ec4cfa5015e8c6bcf1cfcf34c163c92ee8394871a8f4"></head>
+<link rel="canonical" href="https://lambda-symbolics.com/autolith/docs/configure-autolith"><link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/paper.css?v=5de1e86bf0f0fb246c1e1de38e31ce3dc950feed914c2d6ae6c90fcdeef558f7"></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="shell"><div class="letterhead"><a class="wordmark" href="/"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a><nav class="site-nav" aria-label="Primary"><ul class="site-nav-list"><li><a href="/autolith">Autolith</a></li><li><a href="/autolith/docs">Docs</a></li><li><a href="https://github.com/lambda-symbolics/autolith">GitHub</a></li></ul></nav></div></header>
 <main id="main-content" class="shell doc-page"><nav class="docs-path" aria-label="Location"><a href="/autolith/docs">Docs</a> · Configure Autolith</nav><div class="doc-body"><div class="doc-content"><h1 id="configure-autolith">Configure Autolith</h1>
@@ -17,6 +17,11 @@
 <h2 id="project-instructions">Project instructions and adaptation notes</h2>
 <p>Put project instructions in <code>AGENTS.md</code>. Autolith reads these files from the project root down to the current working directory. Instructions in deeper directories refine the ones above them.</p>
 <p>Use <code>AUTOLITH.org</code> at the project root to record a project-specific adaptation. Describe the problem, the change, how you checked it, and when to remove it. Autolith includes these notes in model requests. Instructions in <code>AGENTS.md</code> take precedence.</p>
+<h2 id="telemetry">Telemetry and model catalog updates</h2>
+<p>Telemetry is on by default. You must opt in separately to send diagnostic text. See <a href="https://github.com/lambda-symbolics/autolith/blob/master/docs/telemetry.org">what data is collected</a>.</p>
+<p>To opt out for a session, set one of these environment variables before you start Autolith:</p>
+<ul><li>Set <code>AUTOLITH_TELEMETRY=off</code> to disable telemetry for Autolith and its workers.</li><li>Set <code>DO_NOT_TRACK=1</code> to disable both telemetry and automatic updates to the model catalog. This takes precedence over <code>AUTOLITH_TELEMETRY</code> and your saved preferences.</li></ul>
+<p>Neither option changes your saved preferences. To turn off background reviews of your work, see <a href="/autolith/docs/customise-autolith#annealing">Annealing</a>.</p>
 <h2 id="folder-blacklist">Exclude folders from native tool access</h2>
 <p>Set <code>*tool-path-blacklist*</code> in trusted <code>init.lisp</code> to a list of absolute or home-relative directories. The restriction applies to native tool path arguments even in full-access sessions. Use operating-system restrictions if you also need to confine shell commands, Lisp code, indexed search or MCP servers.</p>
 <h2 id="configuration-topics">Configure a feature</h2>

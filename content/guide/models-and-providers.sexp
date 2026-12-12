@@ -36,6 +36,20 @@
  (:code nil "(settings :codex-fast-mode-p t)")
  ". Fast mode is available for supported models and counts more heavily against plan usage.")
 
+(:h2 (:id "task-models") "Use a different model for background work")
+
+(:p nil "By default, the main model is used for automatic command classification and " (:a (:href "/autolith/docs/customise-autolith#annealing") "annealing reviews") ". To choose another model for either task, replace " (:code nil "PROVIDER/MODEL") " with an ID from " (:code nil "(models)") ".")
+
+(:ul nil
+ (:li nil "For command classification, enter " (:code nil "(settings :classifier-model \"PROVIDER/MODEL\")") " or set " (:code nil "AUTOLITH_CLASSIFIER_MODEL") " before startup.")
+ (:li nil "For background reviews, enter " (:code nil "(settings :annealing-model \"PROVIDER/MODEL\")") " or set " (:code nil "AUTOLITH_ANNEALING_MODEL") " before startup."))
+
+(:p nil "To use the main model again, unset the corresponding environment variable and save an empty string. For example, enter " (:code nil "(settings :annealing-model \"\")") ".")
+
+(:h2 (:id "model-catalogs") "Update the model catalog")
+
+(:p nil "For several built-in providers, Autolith fetches public model information from " (:code nil "models.autolith.org") " or, if that fails, from " (:code nil "models.dev") ". To refresh a single provider, enter " (:code nil "(models :provider \"PROVIDER\")") ". You can also " (:a (:href "/autolith/docs/configure-autolith#telemetry") "turn off automatic updates") ".")
+
 (:h2 (:id "add-another-openai-compatible-provider") "Add another OpenAI-compatible provider")
 
 (:p nil "Use " (:code nil "register-openai-compatible-provider") " in " (:code nil "init.lisp")
