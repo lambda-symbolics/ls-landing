@@ -1,4 +1,4 @@
-/* The homepage is static. A manual selection takes precedence over the browser. */
+/* A manual selection takes precedence over the browser's preferred languages. */
 (() => {
   const key = "ls-language";
   const selected = new URLSearchParams(location.search).get("lang");
@@ -17,7 +17,19 @@
     // Links still work when storage is disabled.
   }
 
-  if (location.pathname === "/" || location.pathname === "/index.html") {
+  const pages = new Set([
+    "/", "/cclsh", "/waytemp", "/orfeus", "/world-peace", "/libraries",
+    "/rust-course", "/lisp-repair", "/lukas", "/blog",
+    "/blog/symbolic-ai-for-fun-and-profit",
+    "/blog/symbolic-reasoning-in-contemporary-practice",
+  ]);
+  const path = location.pathname
+    .replace(/\/index\.html$/, "")
+    .replace(/\.html$/, "")
+    .replace(/\/+$/, "") || "/";
+
+  // Explicit Czech URLs remain Czech, even when shared with an English user.
+  if (pages.has(path)) {
     const browserLanguage = (navigator.languages || [navigator.language]).find(supported);
     const language = selected === "en" || selected === "cs"
       ? selected
@@ -25,7 +37,7 @@
         ? saved
         : browserLanguage ? code(browserLanguage) : "en";
     if (language === "cs") {
-      location.replace("/cs" + location.search + location.hash);
+      location.replace("/cs" + (path === "/" ? "" : path) + location.search + location.hash);
     }
   }
 })();

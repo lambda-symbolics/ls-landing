@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCLSH: shell pro mimozemský věk · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="CCLSH je systémový shell běžící v živém obrazu Clozure Common Lisp. Spouštějte unixové programy i Common Lisp ze stejného příkazového řádku."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/cclsh">
+
+    <meta property="og:title" content="CCLSH: shell pro mimozemský věk">
+    <meta
+      property="og:description"
+      content="Unixové příkazy a živý Common Lisp sdílejí jeden příkazový řádek, s čitelným skládáním procesů a editorem s podporou Unicode."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/cclsh">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="CCLSH: shell pro mimozemský věk">
+    <meta
+      name="twitter:description"
+      content="Unixové příkazy a živý Common Lisp sdílejí jeden příkazový řádek, s čitelným skládáním procesů a editorem s podporou Unicode."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "CCLSH",
+      "description": "Systémový shell běžící v živém obrazu Clozure Common Lisp.",
+      "url": "https://lambda-symbolics.com/cs/cclsh",
+      "codeRepository": "https://github.com/luciusmagn/cclsh",
+      "programmingLanguage": "Common Lisp",
+      "runtimePlatform": "Clozure Common Lisp 1.13",
+      "operatingSystem": "Linux x86-64",
+      "author": {
+        "@type": "Person",
+        "name": "Lukáš Hozda",
+        "url": "https://github.com/luciusmagn"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/cclsh">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/cclsh">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/cclsh">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přejít k obsahu</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/cclsh?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/cclsh?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#idea">Myšlenka</a></li>
+            <li><a href="#examples">Příklady</a></li>
+            <li><a href="#install">Instalace</a></li>
+            <li><a href="https://github.com/luciusmagn/cclsh">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="hero" aria-label="CCLSH">
+        <div class="hero-copy">
+          <h1>CCLSH: shell pro mimozemský věk</h1>
+          <p class="lede">
+            Systémový shell běžící v živém obrazu Clozure Common Lisp.
+            Spouštějte běžné unixové programy a vyhodnocujte Lisp na stejném řádku.
+            Když příkazový řetězec nestačí, sáhněte po Lispu.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/luciusmagn/cclsh">Prozkoumat CCLSH na GitHubu</a>
+            <a class="button" href="#install">Instalovat pomocí Nixu</a>
+          </div>
+          <p class="motto"><em>Není to POSIXový shell. Zcela záměrně. Díky, Sphere.</em></p>
+        </div>
+
+        <div class="window">
+          <div class="window-titlebar">CCLSH · Vlastnosti</div>
+          <div class="window-body">
+            <dl class="property-sheet">
+              <dt>Běhové prostředí</dt>
+              <dd>Clozure Common Lisp 1.13</dd>
+              <dt>Rozhraní</dt>
+              <dd>Unixové příkazy a Common Lisp</dd>
+              <dt>Editor příkazového řádku</dt>
+              <dd>Clinedi</dd>
+              <dt>Balíček</dt>
+              <dd>reprodukovatelný Nix flake pro Linux x86-64</dd>
+              <dt>Repozitář</dt>
+              <dd><a href="https://github.com/luciusmagn/cclsh">luciusmagn/cclsh</a></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="idea" aria-labelledby="idea-title">
+        <div class="duo">
+          <div>
+            <h2 id="idea-title">Kombinace jazyků</h2>
+            <p>
+              CCLSH je shell, který poskytuje nový REPL pro Clozure CL rozšířený o funkce shellu.
+              Řádek začínající závorkou se vyhodnotí jako Common Lisp.
+              Vše ostatní se interpretuje jako vestavěný příkaz nebo program v
+              <code>PATH</code>. Hodnoty Lispu lze použít jako argumenty příkazů a
+              výstup příkazů lze vrátit do Lispu jako data.
+            </p>
+            <p>
+              CCLSH nepředstírá, že interpunkce shellu je programovací jazyk.
+              Skládání procesů se zapisuje jako obyčejný, krásný a snadno
+              prozkoumatelný Lisp.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Živá relace</div>
+            <div class="window-body">
+              <pre aria-label="Příklad relace CCLSH"><code>magnusi@lho-thinkpad <span class="hl-package">(CCLSH-USER)</span> <span class="hl-path">~/work</span> $ <kbd>git status --short</kbd>
+ M source/prompt.lisp
+magnusi@lho-thinkpad <span class="hl-package">(CCLSH-USER)</span> <span class="hl-path">~/work</span> $ <kbd>(+ 20 22)</kbd>
+42
+magnusi@lho-thinkpad <span class="hl-package">(CCLSH-USER)</span> <span class="hl-path">~/work</span> $ <kbd>echo branch: (capture (git "branch" "--show-current"))</kbd>
+branch: master
+magnusi@lho-thinkpad <span class="hl-package">(CCLSH-USER)</span> <span class="hl-path">~/work</span> $ <kbd>../</kbd>
+magnusi@lho-thinkpad <span class="hl-package">(CCLSH-USER)</span> <span class="hl-path">~</span> $</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Čitelné skládání procesů</h2>
+        <p class="section-intro">
+          Roury, přesměrování, posloupnosti i podmíněné vykonávání jsou
+          lispové formy. Příkaz definovaný v Lispu funguje jak na příkazovém řádku,
+          tak jako funkce v témže obrazu.
+        </p>
+
+        <div class="duo specimen-row">
+          <div class="window">
+            <div class="window-titlebar">Roury a stav</div>
+            <div class="window-body">
+              <pre><code>(<span class="hl-keyword">pipe</span> (<span class="hl-keyword">from</span> "access.log")
+      (<span class="hl-keyword">grep</span> "500")
+      (<span class="hl-keyword">wc</span> "-l"))
+
+(<span class="hl-keyword">all</span> (<span class="hl-keyword">make</span> "test")
+     (<span class="hl-keyword">make</span> "install"))
+
+(<span class="hl-keyword">capture</span>
+  (<span class="hl-keyword">git</span> "rev-parse" "--short" "HEAD"))</code></pre>
+            </div>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Příkaz, který je zároveň funkcí</div>
+            <div class="window-body">
+              <pre><code>(<span class="hl-keyword">defcommand</span> gs (<span class="hl-keyword">&amp;rest</span> arguments)
+  "Show a concise Git status."
+  (<span class="hl-keyword">apply</span> #'run
+         "git" "status" "--short"
+         arguments))
+
+gs
+(<span class="hl-keyword">gs</span>)</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="field-notes-title">
+        <h2 id="field-notes-title">Poznámky z praxe</h2>
+        <div class="window window--wide">
+          <div class="window-titlebar">Interaktivní systémy · Dostupné funkce</div>
+          <div class="window-body table-scroll">
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">Úprava řádku</th>
+                  <td>Pohyb po grafémech Unicode, doplňování, zvýrazňování, trvalá historie a průběžné návrhy díky Clinedi.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Práce v terminálu</th>
+                  <td>Externí příkazy a roury podporují skupiny procesů na popředí, Ctrl-C, Ctrl-Z a obvyklé příkazy <code>jobs</code>, <code>fg</code> a <code>bg</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Navigace</th>
+                  <td>Zadejte cestu k adresáři, například <code>..</code>, <code>./src</code> nebo <code>~/work</code>, a přejděte do něj přímo. Nestydatě ukradeno ze shellu Fish.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Přizpůsobení</th>
+                  <td>V <code>startup.lisp</code> lze definovat příkazy, pravidla prostředí, háčky pro adresáře i vlastní prompt. S trochou úsilí lze předefinovat cokoli v shellu.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Systémy Lispu</th>
+                  <td>Uložený obraz obsahuje Quicklisp a pevně určenou revizi Clinedi. Stav balíčků je zapisovatelný mimo úložiště Nixu.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="install" aria-labelledby="install-title">
+        <div class="duo">
+          <div>
+            <h2 id="install-title">Vyzkoušejte s Nixem</h2>
+            <p>
+              Připravený balíček podporuje Linux x86-64 a používá pevně určené verze CCL,
+              Clinedi, Quicklispu a potřebných záplat jádra CCL. Spusťte jej
+              přímo nebo si jej přidejte do profilu Nixu.
+            </p>
+            <p class="caveat">
+                Mimochodem, CCLSH má vlastní příkazový jazyk a nenahrazuje skripty <code>sh</code>.
+                Instalace balíčku přes Nix neupravuje <code>/etc/shells</code>
+                ani nemění váš přihlašovací shell. Nejprve si s ním pohrajte!
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Instalace · Nix flakes</div>
+            <div class="window-body">
+              <pre><code><span class="code-label">Spuštění bez instalace</span>
+$ <kbd>nix run github:luciusmagn/cclsh</kbd>
+
+<span class="code-label">Instalace do profilu</span>
+$ <kbd>nix profile install github:luciusmagn/cclsh</kbd>
+
+<span class="code-label">Zdrojový kód:</span>
+$ <kbd>git clone https://github.com/luciusmagn/cclsh</kbd></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions closing-actions">
+          <a class="button" href="https://github.com/luciusmagn/cclsh">Přečíst kód a příručku</a>
+          <a class="button" href="/cs">Úvodní stránka společnosti</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">já</a></p>
+        <p>CCLSH · Upraveno 14. července 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symbolické uvažování v současné praxi (Autolith) · Lambda Symbolics OÜ</title>
+    <meta name="description" content="Symbolické uvažování v Autolithu: fakta, pravidla, kontrakty akcí, procedury a diagnostika.">
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/blog/symbolic-reasoning-in-contemporary-practice">
+    <meta property="og:title" content="Symbolické uvažování v současné praxi (Autolith)">
+    <meta property="og:description" content="Symbolické uvažování v Autolithu: fakta, pravidla, kontrakty akcí, procedury a diagnostika.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/blog/symbolic-reasoning-in-contemporary-practice">
+    <meta property="og:image" content="https://lambda-symbolics.com/blog/images/symbolic-reasoning-in-contemporary-practice/cover.jpg">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/blog/symbolic-reasoning-in-contemporary-practice">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/blog/symbolic-reasoning-in-contemporary-practice">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/blog/symbolic-reasoning-in-contemporary-practice">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přejít k obsahu</a>
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/blog/symbolic-reasoning-in-contemporary-practice?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/blog/symbolic-reasoning-in-contemporary-practice?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="/cs">Úvod</a></li>
+            <li><a href="/cs/blog">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell">
+      <article class="blog-article doc-section">
+        <header class="blog-article-header">
+          <h1>Symbolické uvažování v současné praxi (Autolith)</h1>
+          <p class="blog-byline"><a href="/cs/lukas">Lukáš Hozda</a> · <time datetime="2026-11-17">17. listopadu 2026</time></p>
+        </header>
+        <figure class="blog-cover"><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/cover.jpg" width="1200" height="480" alt="Dvě kreslené postavy s obrovskými mozky spolu zápasí na modrém pozadí."></figure>
+        <p>Čau čau čau,</p>
+        <p>v <a href="https://x.com/LukasHozda/status/2122144869799821505">minulém článku</a> jsme se věnovali symbolickému uvažování jen velmi obecně. V našem příkladu jsme velrybu jménem Moby reprezentovali jako savce, použili pravidlo a zaznamenali odvození založené na tomto pravidle. To má do reality dost daleko, tak si řekněme víc o tom, co se děje v Autolithu.</p>
+        <p>Autolith, <a href="https://autolith.org">náš harness pro clankery</a>, používá úplně stejné přístupy k uchovávání znalostí, vyvozování závěrů nebo organizaci činností během úkolu (ve skutečnosti v Autolithu neurosymbolickou AI využíváme sedmi hlavními způsoby, ale o tom až někdy příště).</p>
+        <p>Pro začátek tedy:</p>
+        <ol>
+          <li>Autolith je běžící obraz prostředí Common Lisp, který lze introspektivně zkoumat.</li>
+          <li>Jazykový model interpretuje požadavky a vybírá akce.</li>
+          <li>Běhové prostředí Lispu spravuje nástroje, trvalý stav a symbolické operace.</li>
+          <li>Výsledky nástrojů či jiné podklady se mohou stát strukturovanými fakty, která ovlivňují další postup.</li>
+        </ol>
+        <figure><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/reasoning-and-action.jpg" width="2048" height="1112" alt="Model agenta volá nástroje prostřednictvím běžícího obrazu Lispu; vybraná pozorování rozšiřují znalosti, které ovlivňují následná rozhodnutí."></figure>
+        <h2>Fakta a podklady</h2>
+        <p>Autolith strukturuje znalosti jako fakta. Máme:</p>
+        <ol>
+          <li>Predikáty, které popisují určitý druh tvrzení a typy jeho argumentů.</li>
+          <li>Fakta, která dodávají hodnoty argumentů predikátu.</li>
+        </ol>
+        <p>Například <strong>predikát pro schůzku</strong> by přiřazoval události čas jejího začátku. Konkrétní událost a čas pak představují <strong>fakt</strong>.</p>
+        <p>Fakta nevznikají jen tak ze vzduchu, musí mít nějaký základ.</p>
+        <p>Například čtení souboru může podložit <em>pozorování</em>, zatímco to, co říká uživatel, může podložit <em>uživatelská tvrzení</em>. Dále můžeme mít také <em>předpoklady </em>a <em>návrhy modelu, </em>které<em> </em>mají vlastní základ.</p>
+        <p><strong>Podklad</strong> propojuje tvrzení s jeho zdrojem, takže systém dokáže rozlišit, co bylo pozorováno a co bylo navrženo.</p>
+        <p>Autolith může k jednomu tvrzení přiřadit více opor. Kromě toho dokáže rozpoznat konfliktní hodnoty pro klíč predikátu.</p>
+        <p>Představte si dva různé časy začátku zaznamenané pro stejný domluvený hovor. To jasně znamená rozpor, který musíme my nebo agent vyřešit, než začneme jednat podle faktů odvozených z daného času.</p>
+        <h2>Pravidla, odvozování a zdůvodnění</h2>
+        <p>Pravidla propojují premisy se závěry. V Autolithu model navrhuje pravidla pro opakující se výpočty a vztahy, ale než se pravidla mohou zapojit do odvozování, musí je uživatel schválit.</p>
+        <p>Vraťme se k příkladu z minulého článku: máme fakt <strong>mammal(moby)</strong> a pravidlo „pokud je x savec, pak je x zvíře“. Při nalezení shody s premisou se <em>proměnné x přiřadí hodnota Moby </em>a vznikne <strong>animal(moby)</strong>.</p>
+        <p>Při odvození bychom zaznamenali pravidlo, jeho verzi a podpůrnou premisu.</p>
+        <figure><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/facts-rules-justifications.jpg" width="2048" height="1112" alt="Pozorování ze souboru podkládá typovaný fakt; schválené pravidlo a jeho premisy vytvářejí odvozený fakt se zdůvodněním."></figure>
+        <p>Zdůvodnění propojují závěry s fakty a pravidly, která je podpírají. Pomocí <strong>(why &quot;ID&quot;)</strong> může uživatel zjistit, proč se věci mají tak, jak se mají. <strong>(what-changed)</strong> vypíše změny v aktuálním pohledu na znalosti.</p>
+        <figure><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/memory-manager-fact-evidence.jpg" width="1707" height="930" alt="Autolith Memory Manager zobrazuje aktuální a vypršená fakta, včetně vybraného faktu o verzi balíčku a pozorování, které jej dokládá."></figure>
+        <p>Když je podpůrný fakt odvolán nebo opraven, Autolith znovu vyhodnotí dotčená odvození. Závěr s jiným platným zdůvodněním může nadále platit. To je <strong>udržování pravdivosti, </strong>o kterém jsme mluvili minule: platnost aktuálních závěrů stojí na jejich podkladech a schválených pravidlech.</p>
+        <p>Pravidla mohou také provádět výpočty. Ze začátku schůzky a délky cesty může schválené pravidlo odvodit čas odjezdu. Pokud se čas schůzky změní, lze čas odjezdu z aktualizovaných vstupů vypočítat znovu.</p>
+        <p>Pravidla konečně mohou obsahovat i strážní podmínky: podmínky, které musí nalezená shoda splnit, než se odvodí závěr. Pravidla mohou z odpovídajících faktů vypočítat data, doby trvání, množství a další hodnoty. Závěr jednoho pravidla může sloužit jako premisa dalšího a vytvářet tak řetězec, který lze sledovat až k jeho původu.</p>
+        <h2>Plánování a kontrakty akcí</h2>
+        <p>Plány v Autolithu se trochu liší od těch v Codexu nebo v nástroji Claude. Zaprvé mohou kroky uvádět fakta, která vyžadují, a fakta používaná k ověření výsledku daného kroku.</p>
+        <p>Zadruhé máme metody úloh, které popisují, jak úlohu rozložit na menší úlohy nebo kroky. Autolith vybírá použitelné metody podle aktuálního pohledu na fakta a vytváří konkrétní plán.</p>
+        <p><strong>Kontrakty akcí</strong> propojují fakta s voláními nástrojů. Kontrakt může určit:</p>
+        <ul>
+          <li><strong>Požadavky:</strong> fakta, která musí platit před voláním.</li>
+          <li><strong>Očekávané účinky:</strong> předpovědi zaznamenané po úspěšném volání.</li>
+          <li><strong>Pozorování:</strong> hodnoty získané mapováním volání nástroje a jeho výsledku.</li>
+        </ul>
+        <p>Pokud požadovaná fakta chybí nebo si odporují, může schválený kontrakt odmítnout volání nástroje ještě před jeho provedením.</p>
+        <p>Uvažujme krok nasazení:</p>
+        <ol>
+          <li>Kontrakt může vyžadovat úspěšný výsledek testů pro konkrétní revizi. Jeho očekávaný účinek může zaznamenat úspěšné nasazení jako předpověď.</li>
+          <li>Pozdější výsledek nebo kontrola mohou poskytnout pozorování nasazené revize.</li>
+        </ol>
+        <p>Rozlišování těchto základů umožňuje, aby další kroky vycházely z podkladů vhodných pro danou akci.</p>
+        <p>Před voláním kontrakt porovnává své požadavky s fakty, která mají přijímané typy podkladů. Shoda musí vést právě k jedné sadě přiřazení hodnot proměnným, i když ji lze doložit více různými způsoby.</p>
+        <p>V příkladu s nasazením musí výsledek testů a požadavek na nasazení odkazovat na stejnou revizi.</p>
+        <p>Po úspěšném volání může kontrakt namapovat pole výsledku na pozorování a zaznamenat očekávané účinky jako předpovědi. Tyto záznamy obsahují volání nástroje a fakta, která splnila požadavky, a propojují tak výsledek se vstupními podmínkami.</p>
+        <figure><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/action-contract.jpg" width="2048" height="1112" alt="Před voláním nástroje se kontrolují požadovaná fakta. Chybějící nebo konfliktní fakta vedou k odmítnutí; povolené volání má předpovězený účinek a pozorovaný výsledek."></figure>
+        <h2>Procedury a diagnózy</h2>
+        <p>Autolith se může z opakovaných posloupností volání nástrojů naučit znovu použitelné procedury. Procedura zachycuje posloupnost a obsahuje parametry pro hodnoty, které se mezi použitími mění.</p>
+        <p>Kandidát na proceduru vzniká v několika fázích učení:</p>
+        <ol>
+          <li>Seskupíme záznamy se stejnou posloupností nástrojů a určíme hodnoty, které se mezi příklady liší.</li>
+          <li>Hledáme hodnoty předávané z výsledku jednoho nástroje do pozdějšího volání.</li>
+          <li>Než kandidáta navrhneme, ověříme, zda vysvětluje příklady vyhrazené pro kontrolu.</li>
+        </ol>
+        <p>Procedury při spuštění ukládají volání a jejich výsledky.</p>
+        <p>Při diagnostice se pátrání opírá o soupeřící hypotézy. Každá hypotéza předpovídá, co zjistí jednotlivé sondy.</p>
+        <p>Autolith může vybrat sondy, které kandidáty rozliší, spustit je a porovnat pozorování s předpověďmi.</p>
+        <p>Představte si, že služba není dostupná. Můžeme uvažovat o třech hypotézách:</p>
+        <ul>
+          <li>Služba je zastavená,</li>
+          <li>služba běží, ale došlo k chybě sítě,</li>
+          <li>nebo služba běží, ale provoz blokuje firewall.</li>
+        </ul>
+        <p>Sonda zjišťující stav služby odliší první hypotézu od zbývajících dvou. Pokud služba běží, hypotéza o zastavené službě odpadá, ale k rozlišení zbývajících kandidátů je potřeba další sonda.</p>
+        <figure><img src="/blog/images/symbolic-reasoning-in-contemporary-practice/diagnosis.jpg" width="2048" height="1112" alt="Sonda zjišťující stav služby zjistí, že služba běží. Tím vyloučí zastavenou službu, ale chyba sítě a firewall zůstávají mezi možnými příčinami."></figure>
+        <p>V budoucnu se do toho ponoříme víc do hloubky a ukážeme si další screenshoty z Autolithu nebo tak něco.</p>
+        <p>Mějte se,</p>
+        <p>Lukáš Hozda</p>
+      </article>
+    </main>
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">já</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

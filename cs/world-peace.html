@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Peace · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="World Peace je malý, ale zábavný úplný programovací jazyk bez typů s REPLem, spouštěčem zdrojových souborů, kompilátorem obrazů, načítáním modulů, příklady, testy a (poněkud kostrbatou) podporou editorů."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/world-peace">
+
+    <meta property="og:title" content="World Peace">
+    <meta
+      property="og:description"
+      content="Malý, ale zábavný úplný programovací jazyk bez typů. Když spory o statické typování a funkcionální programování vyvolávají tolik vášnivých hádek, co tedy povede ke světovému míru? Tohle."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/world-peace">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="World Peace">
+    <meta
+      name="twitter:description"
+      content="Malý, ale zábavný úplný programovací jazyk bez typů s REPLem, spouštěčem zdrojových souborů a kompilátorem obrazů."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "World Peace",
+      "description": "Malý, ale zábavný úplný programovací jazyk bez typů.",
+      "url": "https://lambda-symbolics.com/cs/world-peace",
+      "codeRepository": "https://github.com/luciusmagn/world-peace",
+      "programmingLanguage": "Common Lisp",
+      "author": {
+        "@type": "Person",
+        "name": "Lukáš Hozda",
+        "url": "https://github.com/luciusmagn"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/world-peace">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/world-peace">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/world-peace">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přejít k obsahu</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/world-peace?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/world-peace?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#examples">Ukázky kódu</a></li>
+            <li><a href="#run">Spuštění</a></li>
+            <li><a href="https://github.com/luciusmagn/world-peace">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="hero" aria-label="World Peace">
+        <div class="hero-copy">
+          <h1>World Peace</h1>
+          <p class="lede">
+            Malý, ale zábavný úplný programovací jazyk bez typů. Když spory o statické
+            typování a funkcionální programování vyvolávají tolik vášnivých hádek,
+            co tedy povede ke světovému míru? Tohle. Má REPL, spouštěč zdrojových
+            souborů, kompilátor obrazů, načítání modulů, příklady, testy a
+            (poněkud kostrbatou) podporu editorů.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/luciusmagn/world-peace">Repozitář</a>
+            <a class="button" href="https://github.com/luciusmagn/world-peace/blob/master/world-peace.org">Specifikace</a>
+            <a class="button" href="https://github.com/luciusmagn/world-peace/tree/master/examples/tour">Příklady</a>
+          </div>
+          <p>
+            Inspirujeme se několika méně i více okrajovými věcmi.
+          </p>
+        </div>
+
+        <div class="window">
+          <div class="window-titlebar">World Peace · Vlastnosti</div>
+          <div class="window-body">
+            <dl class="property-sheet">
+              <dt>Hodnoty</dt>
+              <dd>64bitová čísla a vnořená číselná pole. Řetězce jsou podle konvence pole bajtů.</dd>
+              <dt>Funkce</dt>
+              <dd><code>dec</code> deklarace, <code>---</code> řádky těla a <code>end</code> návratové klauzule.</dd>
+              <dt>Vzory</dt>
+              <dd>Přesné hodnoty, rozsahy, větve se zástupným vzorem, prefixy a sufixy polí a filtry parametrů.</dd>
+              <dt>Moduly</dt>
+              <dd><code>load support;</code> vyhledá lokální modul.</dd>
+              <dt>Příkazy</dt>
+              <dd><code>peace repl</code>, <code>peace run FILE.wp</code>, <code>peace compile FILE.wp -o OUTPUT</code></dd>
+              <dt>Repozitář</dt>
+              <dd><a href="https://github.com/luciusmagn/world-peace">luciusmagn/world-peace</a></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Ukázky kódu</h2>
+        <div class="duo">
+          <article>
+            <h3>Vzory v příkazu case</h3>
+            <p>Porovnává prázdná pole, začátky a konce polí a obsahuje výchozí větev.</p>
+            <pre><code><span class="hl-keyword">dec</span> array_tag(num values):
+--- num tag = 0;
+--- <span class="hl-keyword">case</span> {
+---     values &lt;- []: tag = 69,
+---     values &lt;- [1, 2, ..]: tag = 83,
+---     values &lt;- [.., 9]: tag = 57,
+---     _: tag = 63,
+--- }
+<span class="hl-keyword">end</span> {
+    tag
+}</code></pre>
+          </article>
+
+          <article>
+            <h3>Filtry parametrů</h3>
+            <p>Funkce může rozlišovat případy podle přesných hodnot argumentů nebo výřezů polí.</p>
+            <pre><code><span class="hl-comment">// exact-value filters</span>
+<span class="hl-keyword">dec</span> fibonacci(num[=0] n):
+<span class="hl-keyword">end</span> {
+    0
+}
+
+<span class="hl-keyword">dec</span> fibonacci(num[=1] n):
+<span class="hl-keyword">end</span> {
+    1
+}</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="run" aria-labelledby="run-title">
+        <h2 id="run-title">Spuštění</h2>
+        <div class="window window--wide">
+          <div class="window-titlebar">Spuštění · flake.nix</div>
+          <div class="window-body table-scroll">
+            <table>
+              <thead>
+                <tr><th>Úloha</th><th>Příkaz</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Spustit soubor z průvodce</td><td><code>nix run .# -- run examples/tour/01-hello.wp</code></td></tr>
+                <tr><td>Spustit REPL</td><td><code>nix run .# -- repl</code></td></tr>
+                <tr><td>Zkompilovat spustitelný soubor</td><td><code>./peace compile examples/tour/01-hello.wp -o /tmp/world-peace-hello</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">o mně</a></p>
+        <p>World Peace · Upraveno 24. srpna 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

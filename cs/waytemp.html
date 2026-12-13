@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waytemp · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="Waytemp je démon pro řízení teploty barev ve Waylandu napsaný v Common Lispu. Filtr modrého světla můžete ovládat ze skriptů, klávesovými zkratkami nebo otočným ovladačem na klávesnici."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/waytemp">
+
+    <meta property="og:title" content="Waytemp">
+    <meta
+      property="og:description"
+      content="Démon pro řízení teploty barev ve Waylandu napsaný v Common Lispu. Architektura démona a klienta s trvalou konfigurací v Lispu."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/waytemp">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="Waytemp">
+    <meta
+      name="twitter:description"
+      content="Démon pro řízení teploty barev ve Waylandu napsaný v Common Lispu. Architektura démona a klienta s trvalou konfigurací v Lispu."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Waytemp",
+      "description": "Démon pro řízení teploty barev ve Waylandu napsaný v Common Lispu.",
+      "url": "https://lambda-symbolics.com/cs/waytemp",
+      "codeRepository": "https://github.com/luciusmagn/waytemp",
+      "programmingLanguage": "Common Lisp",
+      "runtimePlatform": "SBCL",
+      "operatingSystem": "Linux",
+      "license": "https://github.com/luciusmagn/waytemp/blob/master/LICENSE.lisp",
+      "author": {
+        "@type": "Person",
+        "name": "Lukáš Hozda",
+        "url": "https://github.com/luciusmagn"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/waytemp">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/waytemp">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/waytemp">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/waytemp?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/waytemp?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#install">Instalace</a></li>
+            <li><a href="#usage">Použití</a></li>
+            <li><a href="#config">Konfigurace</a></li>
+            <li><a href="https://github.com/luciusmagn/waytemp">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="hero" aria-label="Waytemp">
+        <div class="hero-copy">
+          <h1>Waytemp</h1>
+          <p class="lede">
+            Démon pro řízení teploty barev ve Waylandu napsaný v Common Lispu.
+            Filtr modrého světla můžete nastavit, zesílit či zeslabit ze skriptu,
+            zkratkou správce oken nebo otočným ovladačem na klávesnici.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/luciusmagn/waytemp">Repozitář na GitHubu</a>
+            <a class="button" href="#install">Install</a>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="window-titlebar">Waytemp · Vlastnosti</div>
+          <div class="window-body">
+            <dl class="property-sheet">
+              <dt>Jazyk</dt>
+              <dd>Common Lisp · jádro v C pro řízení gamy</dd>
+              <dt>Platforma</dt>
+              <dd>Wayland (niri, Hyprland a další s podporou řízení gamy)</dd>
+              <dt>Architektura</dt>
+              <dd>Démon a klient komunikující přes lokální socket</dd>
+              <dt>Teplota</dt>
+              <dd>1000–25000&nbsp;K, s korekcí gamy</dd>
+              <dt>Konfigurace</dt>
+              <dd>Čitelný Lisp v <code>~/.config/waytemp/config.lisp</code></dd>
+              <dt>Licence</dt>
+              <dd>COLL</dd>
+              <dt>Repozitář</dt>
+              <dd><a href="https://github.com/luciusmagn/waytemp">luciusmagn/waytemp</a></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Co umí</h2>
+        <p class="section-intro">
+          Waytemp je inspirován projektem <a href="https://git.sr.ht/~leon_plickat/wl-sunset">wl-sunset</a>,
+          ale místo astronomických časových plánů se zaměřuje na přímé ovládání.
+          Démon běží trvale a spravuje připojení k řízení gamy ve Waylandu;
+          krátké klientské příkazy mění teplotu a gamu bez opětovného připojování.
+        </p>
+        <div class="duo">
+          <div>
+            <h3>Možnosti ovládání</h3>
+            <ul>
+              <li>Přímé nastavení a relativní zvýšení či snížení</li>
+              <li>Úprava gamy vedle teploty</li>
+              <li>Trvalá konfigurace načítaná při spuštění démona</li>
+              <li>Automatický opakovaný pokus při ztrátě spojení s kompozitorem</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Omezení</h3>
+            <p>
+              Výpočty východu a západu slunce zatím nejsou k dispozici. Pokud chcete
+              přechody podle časového plánu, vhodným místem pro jejich doplnění
+              je démon. Příspěvky jsou vítány na
+              <a href="https://github.com/luciusmagn/waytemp">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section install-section" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Instalace</h2>
+        <p class="section-intro">
+          Vyžaduje implementaci Common Lispu (doporučujeme SBCL), Quicklisp,
+          překladač C a vývojové balíčky Waylandu
+          (<code>wayland-devel</code>, <code>wayland-protocols-devel</code>,
+          <code>pkg-config</code>).
+        </p>
+
+        <div class="duo specimen-row">
+          <div class="window">
+            <div class="window-titlebar">Ze zdrojového kódu</div>
+            <div class="window-body">
+              <pre aria-label="Instalace waytemp ze zdrojového kódu"><code><kbd>git clone git@github.com:luciusmagn/waytemp.git</kbd>
+<kbd>cd waytemp</kbd>
+<kbd>make install</kbd></code></pre>
+            </div>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Nix flake</div>
+            <div class="window-body">
+              <pre aria-label="Sestavení waytemp pomocí Nixu"><code><kbd>nix build .#waytemp-distrib</kbd>
+<span class="hl-comment"># binární soubory jsou v ./result</span></code></pre>
+              <p class="helper-note">
+                Derivace <code>waytemp-distrib</code> vytvoří přenositelný
+                strom binárních souborů.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="usage" aria-labelledby="usage-title">
+        <h2 id="usage-title">Použití</h2>
+        <p class="section-intro">
+          Spusťte démona a poté zadávejte klientské příkazy ze shellu,
+          skriptů nebo správce oken.
+        </p>
+
+        <div class="window window--wide">
+          <div class="window-titlebar">Příkazy</div>
+          <div class="window-body">
+            <pre aria-label="Příklady příkazů Waytemp"><code><kbd>waytemp daemon</kbd>          <span class="hl-comment"># spustit démona</span>
+<kbd>waytemp get</kbd>             <span class="hl-comment"># aktuální teplota</span>
+<kbd>waytemp set 3500</kbd>        <span class="hl-comment"># absolutní teplota v kelvinech</span>
+<kbd>waytemp inc 1000</kbd>        <span class="hl-comment"># zvýšit o 1000 K</span>
+<kbd>waytemp dec</kbd>             <span class="hl-comment"># snížit o 100 K</span>
+<kbd>waytemp gamma 1.2</kbd>       <span class="hl-comment"># nastavit gamu</span>
+<kbd>waytemp save-config</kbd>     <span class="hl-comment"># uložit aktuální hodnoty</span>
+<kbd>waytemp quit</kbd>            <span class="hl-comment"># ukončit démona</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="config" aria-labelledby="config-title">
+        <div class="duo">
+          <div>
+            <h2 id="config-title">Konfigurace</h2>
+            <p>
+              Stav se ukládá do souboru
+              <code>~/.config/waytemp/config.lisp</code> a načítá se při spuštění
+              démona. Soubor obsahuje běžný Common Lisp vyhodnocovaný v balíčku
+              <code>WAYTEMP</code>, takže podle potřeby můžete volat a předefinovat
+              funkce. Poslední forma se musí vyhodnotit na instanci
+              <code>waytemp:config</code>.
+            </p>
+            <p>
+              Licence: <strong>COLL</strong> (Configurable Open Lisp License).
+              Viz
+              <a href="https://github.com/luciusmagn/waytemp/blob/master/LICENSE.lisp">LICENSE.lisp</a>
+              v repozitáři.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">~/.config/waytemp/config.lisp</div>
+            <div class="window-body">
+              <pre aria-label="Příklad konfigurace waytemp"><code><span class="hl-comment">;; evaluated in package WAYTEMP</span>
+(<span class="hl-keyword">make-instance</span> <span class="hl-keyword">'config</span>
+  <span class="hl-keyword">:temperature</span> 4500
+  <span class="hl-keyword">:gamma</span> 1.0d0)</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">o mně</a></p>
+        <p>Waytemp · Upraveno 26. července 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

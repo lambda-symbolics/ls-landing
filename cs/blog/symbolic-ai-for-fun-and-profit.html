@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symbolická AI pro zábavu i užitek · Lambda Symbolics OÜ</title>
+    <meta name="description" content="Úvod do symbolické AI, reprezentace znalostí, pravidel a odvozování.">
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/blog/symbolic-ai-for-fun-and-profit">
+    <meta property="og:title" content="Symbolická AI pro zábavu i užitek">
+    <meta property="og:description" content="Úvod do symbolické AI, reprezentace znalostí, pravidel a odvozování.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/blog/symbolic-ai-for-fun-and-profit">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/blog/symbolic-ai-for-fun-and-profit">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/blog/symbolic-ai-for-fun-and-profit">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/blog/symbolic-ai-for-fun-and-profit">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/blog/symbolic-ai-for-fun-and-profit?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/blog/symbolic-ai-for-fun-and-profit?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="/cs">Domů</a></li>
+            <li><a href="/cs/blog">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell">
+      <article class="blog-article doc-section">
+        <header class="blog-article-header">
+          <h1>Symbolická AI pro zábavu i užitek</h1>
+          <p class="blog-byline"><a href="/cs/lukas">Lukáš Hozda</a> · <time datetime="2026-11-16">16. listopadu 2026</time></p>
+        </header>
+        <figure class="blog-cover"><img src="/blog/images/cover.jpg" width="741" height="296" alt="Černobílý portrét muže s brýlemi a vousy."></figure>
+        <p>Ahoj!</p>
+        <p>Říkal jsem si, že začnu vysvětlovat ty víc nerdské věci v Autolithu, konkrétně jeho funkce symbolické AI.</p>
+        <p>Symbolická AI je přístup k umělé inteligenci, při kterém systém reprezentuje aspekty problému pomocí symbolů a s těmito reprezentacemi pracuje prostřednictvím operací nad symboly.</p>
+        <p>Symbolem je třeba objekt, kategorie, vztah nebo akce. Výrazy pak spojují symboly do struktur, které mohou vyjadřovat fakta, popisovat pravidla nebo formulovat otázky.</p>
+        <p>Tenhle pojem zahrnuje spoustu věcí ze světa gigachadovské lispové éry AI. Tady je krátký seznam:</p>
+        <ul>
+          <li>Uvažování založené na logice</li>
+          <li>Expertní systémy založené na pravidlech</li>
+          <li>Automatizované plánování</li>
+          <li>Symbolická algebra</li>
+        </ul>
+        <h2>Reprezentace znalostí</h2>
+        <p>V klasické AI musíme nejprve mít způsob, jak reprezentovat znalosti.</p>
+        <p>Program může jednotlivé zvíře reprezentovat jménem a přiřadit ho ke kategorii. To jsou fakta.</p>
+        <p>Fakta jsou tvrzení zaznamenaná v systému.</p>
+        <p>Fakt jako <strong>mammal(moby)</strong> můžeme číst jako „Moby je savec.“ Zde je mammal predikát neboli vlastnost a moby je jedinec. Doufám, že ses naučil Prolog, lol.</p>
+        <p>Jiné predikáty mohou reprezentovat vztahy mezi více jedinci. Představ si výraz <strong>parent(a, b)</strong>, který znamená, že <strong>a</strong> je rodičem <strong>b</strong>.</p>
+        <p>Souborům faktů nebo jiných tvrzení se obecně říká <strong>znalostní báze.</strong> Jejich obsah je reprezentován jako struktury, které program může zkoumat a upravovat.</p>
+        <p>Existují dobré i méně dobré reprezentace. Máme celé spektrum přístupů, od <strong>dvojic atribut–hodnota</strong> přes <strong>logické jazyky</strong> (jako Prolog) až po <strong>sémantickou síť</strong>, která reprezentuje entity a vztahy jako uzly a hrany.</p>
+        <h2>Pravidla a odvozování</h2>
+        <p>Pravidla určují vztahy mezi podmínkami a závěry či akcemi.</p>
+        <p>V logicky orientovaných systémech pravidlo říká, že při splnění podmínek platí určitý závěr. Například:</p>
+        <pre><code>If x is a mammal, then x is an animal.</code></pre>
+        <p>Proměnná <strong>x</strong> zastupuje jedince.</p>
+        <p>Tohle pravidlo platí pro jedince, u kterého je prokázána uvedená podmínka <strong>(je savec)</strong>. V takzvaných <strong>systémech produkčních pravidel</strong> mohou pravidla místo toho určovat akce, které se provedou, když podmínky odpovídají aktuálnímu stavu.</p>
+        <p>Odvozování v klasické AI znamená něco trochu jiného než inference u LLM, hahaha. Jde o proces vyvozování závěrů z tvrzení podle pravidel uvažování.</p>
+        <p>Při klasickém <strong>dopředném řetězení</strong> systém:</p>
+        <ol>
+          <li>začne s dostupnými fakty</li>
+          <li>zjistí, která pravidla mají splněné podmínky</li>
+          <li>a odvodí další fakta</li>
+        </ol>
+        <p>Jeho sourozenec, <strong>zpětné řetězení, </strong>funguje takto:</p>
+        <ol>
+          <li>začíná otázkou</li>
+          <li>hledá pravidla a fakta, která by mohla vést k odpovědi</li>
+          <li>pokouší se odpověď najít</li>
+        </ol>
+        <p>Život je krásný, takže v systémech založených na pravidlech lze použít oba přístupy.</p>
+        <h2>Příklad</h2>
+        <p>Uvažujme znalostní bázi obsahující následující fakt a pravidlo:</p>
+        <pre><code>Fact:  Moby is a mammal.
+Rule:  If x is a mammal, then x is an animal.</code></pre>
+        <p>Moby je jméno jedné konkrétní velryby.</p>
+        <p>Fakt říká, že tento jedinec je savec.</p>
+        <p>Pravidlo říká, že všichni jedinci splňující tuto podmínku jsou také živočichové.</p>
+        <p>Odvozování probíhá následovně:</p>
+        <ol>
+          <li>Odvozovací systém přijme fakt, že Moby je savec</li>
+          <li>přiřadí Mobyho k proměnné x v podmínce pravidla</li>
+          <li>použije pravidlo s x navázaným na Mobyho</li>
+          <li>odvodí závěr, že Moby je živočich</li>
+        </ol>
+        <figure><img src="/blog/images/inference.png" width="1400" height="720" alt="Fakt, že Moby je savec, a pravidlo, že každý savec je živočich, vedou k závěru, že Moby je živočich."></figure>
+        <p>Závěr spolu s fakty a pravidly použitými k jeho odvození teď můžeme zaznamenat a uložit jako <strong>stopu</strong>.</p>
+        <p>Zaznamenaná stopa vysvětluje odvození pomocí znalostní báze a pravidel systému a je nesmírně užitečná při sledování toho, zda fakta stále platí.</p>
+        <figure><img src="/blog/images/trace.png" width="1400" height="760" alt="Odvození spojující fakt, že Moby je savec, a pravidlo, že každý savec je živočich, se závěrem, že Moby je živočich."></figure>
+        <p>Příklad také ukazuje význam reprezentace.</p>
+        <p>Pouhé tvrzení, že Moby je velryba, nám nepomůže, protože jen z tohoto jediného pravidla systém nedokáže odvodit, že Moby je savec.</p>
+        <p>Potřebovali bychom tedy ještě další tvrzení, které spojuje velryby se savci.</p>
+        <h2>Otázky, změny nebo nejistota (?)</h2>
+        <p>Symbolické systémy umí odpovídat na otázky (a to bez zapojení LLM nebo neuronových sítí!). Jak už vyplývá z výše uvedeného, dělají to prohledáváním znalostní báze a používáním pravidel.</p>
+        <p>Například v předchozím příkladu systém dokáže odpovědět na otázku, zda je Moby živočich.</p>
+        <p>Znalosti nejsou neměnné a bez problémů se mohou měnit. Kdykoli se uložený fakt odstraní nebo opraví, může být nutné přehodnotit závěry, které na něm závisí. Jak uvidíme v příštím díle, pro Autolith je to obzvlášť důležité.</p>
+        <p>Systémy mohou zaznamenávat závislosti mezi tvrzeními, aby pomohly určit, které závěry je třeba přehodnotit. Každý závěr může mít více zdůvodnění, takže odstranění jedné premisy ho samo o sobě nemusí zneplatnit. Při implementaci systémů je tu spousta prostoru pro různé přístupy.</p>
+        <p>Běžná logická pravidla velmi často vyjadřují kategorické vztahy, ale ne všechny informace jsou jisté, můžeme se mýlit. Některé systémy přiřazují tvrzením pravděpodobnosti, míry důvěry nebo jiná upřesnění a používají odpovídající metody odvozování.</p>
+        <h2>Vztah k neuronovým modelům</h2>
+        <p>Tento přístup k umělé inteligenci působí více strojově než naše vnímání neuronových sítí, zvláště LLM.</p>
+        <p>Neuronové modely se obvykle učí číselné parametry z dat. Vnitřní reprezentace je rozložená mezi číselné hodnoty a není uložená jako jednotlivá čitelná fakta a pravidla.</p>
+        <p>Symbolické a neuronové metody se liší v reprezentaci a zpracování, ale lze je kombinovat.</p>
+        <p>Jako velmi slibný příklad mohou neuronové modely nebo LLM převádět data na kandidátní strukturovaná fakta, zatímco symbolická komponenta tato fakta kontroluje nebo je používá k odvozování.</p>
+        <p>Symbolický systém může také neuronovému modelu poskytovat omezení nebo pro něj vyhledávat strukturované informace.</p>
+        <p>Myslím, že je škoda, že v nadšení kolem LLM na symbolickou AI trochu zapomínáme, protože je nesmírně užitečná... a levná!</p>
+        <p>Každopádně se snažím být stručný, brzy pokračování.</p>
+        <p>Lukáš Hozda</p>
+      </article>
+    </main>
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">já</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

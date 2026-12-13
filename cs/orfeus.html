@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orfeus: RAW procesor v Common Lispu · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="Orfeus je rychlý RAW procesor v Common Lispu pro soubory z Olympus PEN-F a OM-1. Příkazový řádek i grafické rozhraní FLTK sdílejí stejné zpracovatelské jádro."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/orfeus">
+
+    <meta property="og:title" content="Orfeus: RAW procesor v Common Lispu">
+    <meta
+      property="og:description"
+      content="Rychlý RAW procesor v Common Lispu pro soubory z Olympus PEN-F a OM-1, se sdíleným jádrem, příkazovým řádkem, grafickým rozhraním FLTK a uzlovými úpravami ve stylu DaVinci."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/orfeus">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="Orfeus: RAW procesor v Common Lispu">
+    <meta
+      name="twitter:description"
+      content="Rychlý RAW procesor v Common Lispu pro soubory z Olympus PEN-F a OM-1, se sdíleným jádrem, příkazovým řádkem, grafickým rozhraním FLTK a uzlovými úpravami ve stylu DaVinci."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Orfeus",
+      "description": "Rychlý RAW procesor v Common Lispu pro soubory z Olympus PEN-F a OM-1, který sdílí zpracovatelské jádro mezi příkazovým řádkem a grafickým rozhraním FLTK.",
+      "url": "https://lambda-symbolics.com/cs/orfeus",
+      "codeRepository": "https://github.com/luciusmagn/orfeus",
+      "programmingLanguage": "Common Lisp",
+      "runtimePlatform": "SBCL",
+      "operatingSystem": "Linux x86-64",
+      "softwareVersion": "0.1.0",
+      "license": "https://github.com/luciusmagn/orfeus/blob/master/LICENSE.lisp",
+      "author": {
+        "@type": "Person",
+        "name": "Lukáš Hozda",
+        "url": "https://github.com/luciusmagn"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/orfeus">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/orfeus">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/orfeus">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přejít k obsahu</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/orfeus?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/orfeus?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#idea">Myšlenka</a></li>
+            <li><a href="#grading">Úpravy</a></li>
+            <li><a href="#optics">Optika a film</a></li>
+            <li><a href="#install">Sestavení</a></li>
+            <li><a href="https://github.com/luciusmagn/orfeus">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="hero" aria-label="Orfeus">
+        <div class="hero-copy">
+          <h1>Orfeus: RAW procesor pro Olympus PEN-F a OM-1</h1>
+          <p class="lede">
+            Rychlý RAW procesor v Common Lispu pro soubory z Olympus PEN-F a OM-1.
+            Nástroj příkazového řádku i grafické rozhraní FLTK používají stejné
+            zpracovatelské jádro, takže dávkový export i interaktivní úpravy
+            vždy vytvoří totožný výsledek.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/luciusmagn/orfeus">Prohlédnout Orfeus na GitHubu</a>
+            <a class="button" href="#install">Sestavit Orfeus</a>
+          </div>
+          <p class="motto"><em>Úpravy jako graf uzlů, ne panel posuvníků, jehož nastavení si musíte pamatovat.</em></p>
+        </div>
+
+        <div class="window">
+          <div class="window-titlebar">Orfeus · Vlastnosti</div>
+          <div class="window-body">
+            <dl class="property-sheet">
+              <dt>Fotoaparáty</dt>
+              <dd>ORF z Olympus PEN-F a OM-1 vložené do DNG</dd>
+              <dt>Rozhraní</dt>
+              <dd>CLI a GUI FLTK nad společným zpracovatelským jádrem</dd>
+              <dt>Dávkový formát</dt>
+              <dd>Čitelné a upravitelné projekty v podobě S-výrazů</dd>
+              <dt>Úpravy</dt>
+              <dd>Graf uzlů ve stylu DaVinci, prolínání v lineárním prostoru scény</dd>
+              <dt>GPU</dt>
+              <dd>Volitelné výpočty přes Vulkan, při selhání výpočet na CPU</dd>
+              <dt>Licence</dt>
+              <dd>COLL-Attribution</dd>
+              <dt>Repozitář</dt>
+              <dd><a href="https://github.com/luciusmagn/orfeus">luciusmagn/orfeus</a></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="idea" aria-labelledby="idea-title">
+        <div class="duo">
+          <div>
+            <h2 id="idea-title">Jedno jádro, dvě rozhraní</h2>
+            <p>
+              Příkazový řádek i grafické rozhraní volají stejné zpracovatelské
+              jádro v Common Lispu, takže fotografie vypadá stejně po interaktivních
+              úpravách i po automatickém dávkovém zpracování. Nativní můstek v Rustu
+              zajišťuje dekódování RAW a práci s pixely; Orfeus vše řídí a rozhoduje
+              o každé úpravě fotografie.
+            </p>
+            <p>
+              Nástroje Olympusu ukládají původní ORF do vytvořeného souboru DNG.
+              Orfeus dokáže tento originál prozkoumat nebo vyjmout, než s fotografií
+              provede cokoli dalšího.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Příkazový řádek</div>
+            <div class="window-body">
+              <pre aria-label="Příklady příkazů Orfea"><code>$ <kbd>orfeus info photograph.dng</kbd>
+$ <kbd>orfeus extract photograph.dng photograph.orf</kbd>
+$ <kbd>orfeus preview photograph.orf preview.jpg</kbd>
+$ <kbd>orfeus render photograph.orf export.tiff</kbd>
+$ <kbd>orfeus init project.sexp exports/ first.orf second.orf</kbd>
+$ <kbd>orfeus batch project.sexp</kbd></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="grading" aria-labelledby="grading-title">
+        <h2 id="grading-title">Úpravy jako graf uzlů</h2>
+        <p class="section-intro">
+          Úpravy fotografie tvoří explicitní graf propojených uzlů, nikoli jediný
+          plochý panel nastavení. Každý uzel představuje jednu kategorii úprav
+          a stejný typ se může opakovat: dva expoziční uzly <code>+2 EV</code>
+          tak dají dohromady <code>+4</code>. Uzly lze řadit a jednotlivě
+          obcházet; prolínací uzly bez masky mísí dvě větve v lineárním prostoru
+          scény podle krytí.
+        </p>
+
+        <div class="duo specimen-row">
+          <div>
+            <p>
+              Samostatný uzel <code>:color-subtract</code> převádí filmový
+              negativ na pozitiv odečtením zvolené barvy podložky od každého
+              pixelu v lineárním prostoru scény. Barvu lze v grafickém rozhraní
+              vybrat z palety nebo kapátkem. Uzly ořezu obsahují orientovaný
+              obdélník nezávislý na rozlišení, takže stejný graf slouží rychlému
+              náhledu i exportu v plném rozlišení. Režim automatického ořezu
+              negativu sám rozpozná políčko a barvu filmové podložky.
+            </p>
+            <p>
+              Fotografie bez grafu nadále používají původní plochý pětistupňový
+              řetězec; obě cesty zpracovává stejný dávkový nástroj. V grafickém
+              rozhraní lze pořizovat automaticky pojmenované snímky úprav do galerie
+              náhledů. Kliknutím pravým tlačítkem na náhled použijete celý jeho graf
+              uzlů na aktuální výběr, případně bez profilu objektivu nebo vyvážení bílé.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Graf uzlů jedné fotografie</div>
+            <div class="window-body">
+              <pre><code><span class="hl-comment">;; excerpt: the :graph value inside one :photos entry</span>
+(<span class="hl-keyword">:graph</span>
+ (<span class="hl-keyword">:nodes</span> ((<span class="hl-keyword">:id</span> 1 <span class="hl-keyword">:kind</span> :exposure
+        <span class="hl-keyword">:inputs</span> (0) <span class="hl-keyword">:params</span> (:exposure 2.0))
+       (<span class="hl-keyword">:id</span> 2 <span class="hl-keyword">:kind</span> :exposure
+        <span class="hl-keyword">:inputs</span> (1) <span class="hl-keyword">:params</span> (:exposure 2.0))
+       (<span class="hl-keyword">:id</span> 3 <span class="hl-keyword">:kind</span> :color-subtract
+        <span class="hl-keyword">:inputs</span> (2)
+        <span class="hl-keyword">:params</span> (:red 0.92 :green 0.85 :blue 0.71)))
+  <span class="hl-keyword">:output</span> 3))</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="optics" aria-labelledby="optics-title">
+        <div class="duo">
+          <div>
+            <h2 id="optics-title">Optika a film</h2>
+            <p>
+              Korekce objektivu automaticky vybírá profil Lensfun podle EXIFu
+              fotografie. Adaptovaným manuálním objektivům lze přiřadit přesný
+              profil Lensfun spolu s poměrem redukce ohniska a crop faktorem.
+              I starší objektiv se speed boosterem tak získá správnou korekci
+              geometrie a vinětace, místo aby zůstal bez korekce.
+            </p>
+            <p>
+              Přiložená knihovna LUT pro emulaci filmů obsahuje vzhledy Agfa APX,
+              Precisa a Ultra Color i Kodachrome 25, 64, 64 Generic a 200. Jejich
+              původ a kontrolní součty jsou uvedeny v souboru
+              <code>THIRD-PARTY.md</code> v repozitáři.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar"><code>lenses.sexp</code> · adaptovaný manuální objektiv</div>
+            <div class="window-body">
+              <pre><code>(("Ultron 0.7x"
+  <span class="hl-keyword">:lensfun-model</span> "Voigtlander Ultron 40mm f/2 SLII Aspherical"
+  <span class="hl-keyword">:focal-reducer</span> 0.71
+  <span class="hl-keyword">:crop-factor</span> 2.0))</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Dávkové projekty se načítají s vypnutým <code>*read-eval*</code>,
+          takže otevření cizího souboru projektu nemůže spustit libovolný kód.
+          Volitelný výpočetní backend Vulkan slučuje tónování pro zobrazení
+          s přenosovou křivkou sRGB. Zapíná se pomocí <code>ORFEUS_GPU=1</code>,
+          protože jednorázová inicializace Vulkanu je nákladná. Při jakémkoli
+          selhání inicializace, spuštění výpočtu nebo čtení výsledku se automaticky
+          použije výsledek z CPU.
+        </p>
+      </section>
+
+      <section class="doc-section install-section" id="install" aria-labelledby="install-title">
+        <div class="duo">
+          <div>
+            <h2 id="install-title">Sestavení ze zdrojového kódu</h2>
+            <p>
+              Orfeus je určen pro Linux a zatím nemá připravený binární balíček.
+              Nix flake poskytuje SBCL, Rust, nativní závislosti LibRaw a Lensfun,
+              ExifTool, podporu JPEG a TIFF i FLTK. Při sestavování grafického
+              rozhraní mějte k dispozici checkout <a href="/cs/libraries"><code>lightfast</code></a>
+              v sousedním adresáři.
+            </p>
+            <p class="caveat">
+              Balíček pro <code>nix build</code> zatím neexistuje, k dispozici je
+              pouze vývojový shell. Vstupte do něj a poté postupně sestavte
+              nativní můstek, grafické rozhraní a systém v Lispu.
+            </p>
+          </div>
+
+          <div class="window">
+            <div class="window-titlebar">Sestavení · vývojový shell Nix</div>
+            <div class="window-body">
+              <pre><code><span class="code-label">Vstupte do prostředí</span>
+$ <kbd>nix develop</kbd>
+
+<span class="code-label">Sestavte nativní můstek a grafické rozhraní</span>
+$ <kbd>cargo build --release --manifest-path native/Cargo.toml</kbd>
+$ <kbd>make gui-native</kbd>
+
+<span class="code-label">Sestavte CLI</span>
+$ <kbd>sbcl --no-userinit --non-interactive \
+    --eval '(require :asdf)' \
+    --eval '(asdf:load-asd (truename "orfeus.asd"))' \
+    --eval '(asdf:make "orfeus/cli")'</kbd>
+
+<span class="code-label">Spusťte program</span>
+$ <kbd>./orfeus info photograph.dng</kbd>
+$ <kbd>./orfeus-gui</kbd></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions closing-actions">
+          <a class="button" href="https://github.com/luciusmagn/orfeus">Zdrojový kód a dokumentace</a>
+          <a class="button" href="/cs">Přehled společnosti</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">o mně</a></p>
+        <p>Orfeus · Aktualizováno 6. srpna 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

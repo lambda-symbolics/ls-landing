@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knihovny Common Lispu · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="Registry of Knihovny Common Lispu developed by Lambda Symbolics OÜ. Open-source packages suitable for general-purpose use within their domains."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/libraries">
+
+    <meta property="og:title" content="Knihovny Common Lispu">
+    <meta
+      property="og:description"
+      content="Registry of Knihovny Common Lispu developed by Lambda Symbolics OÜ. Open-source packages suitable for general-purpose use within their domains."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/libraries">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="Knihovny Common Lispu">
+    <meta
+      name="twitter:description"
+      content="Registry of Knihovny Common Lispu developed by Lambda Symbolics OÜ. Open-source packages suitable for general-purpose use within their domains."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Knihovny Common Lisp od Lambda Symbolics",
+      "url": "https://lambda-symbolics.com/cs/libraries",
+      "itemListElement": [
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 1,
+          "name": "agentcomms",
+          "description": "Agent Client Protocol v1 nad JSON-RPC s jednotlivými zprávami oddělenými novým řádkem. Zahrnuje párování požadavků, jejich rušení, vyjednávání schopností a kanály přes standardní vstup a výstup nebo uvnitř procesu.",
+          "codeRepository": "https://github.com/lambda-symbolics/agentcomms",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/agentcomms/blob/c56cdca0b067eda19ba86f868fbad009f5af4e15/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 2,
+          "name": "cl-llm-provider-api",
+          "description": "Protokoly, hodnotové typy a síťoví klienti pro poskytovatele jazykových modelů. Zahrnuje sestavování kontextu, kontrakty strukturovaného výstupu, rozpočty inference a kontexty adresované podle obsahu.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-llm-provider-api",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-llm-provider-api/blob/2e782571bbd81bac2a37a0ad45aa95b0c3e9ea5e/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 3,
+          "name": "cl-skills",
+          "description": "Vyhledávání, validace a načítání opakovaně použitelných Agent Skills. Podporuje adresáře SKILL.md a omezený nativní formát SKILL.sexp.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-skills",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-skills/blob/935e10dacfb37b5140bd23ea72144b9a336c1282/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 4,
+          "name": "clinker-transcript",
+          "description": "Typované záznamy komunikace s poskytovateli pro Responses a Chat Completions, s konstruktory, kanonizací, kontrolními body kompakce a záznamy volání provedených serverem.",
+          "codeRepository": "https://github.com/lambda-symbolics/clinker-transcript",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/clinker-transcript/blob/73aebf6c498bc6c9b42d2a5fdbe961163feaa933/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 5,
+          "name": "mcparen",
+          "description": "Klient protokolu Model Context Protocol pro Common Lisp.",
+          "codeRepository": "https://github.com/lambda-symbolics/mcparen",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 6,
+          "name": "yolokuva",
+          "description": "Připravuje lokální obrázky pro prompty multimodálních modelů. Rozpoznává PNG, JPEG, GIF a WebP podle úvodních bajtů, upravuje jejich rozměry podle limitů poskytovatele a kóduje datové URL.",
+          "codeRepository": "https://github.com/lambda-symbolics/yolokuva",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/yolokuva/blob/1a6e6e68b8d184496dbfda9defcac1f6dfaf18fe/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 7,
+          "name": "datalisp",
+          "description": "Typované pravidlové odvozování pro Common Lisp se schématy predikátů, odvozenými fakty, dotazy a cestami důkazů.",
+          "codeRepository": "https://github.com/lambda-symbolics/datalisp",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/datalisp/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 8,
+          "name": "lithoclast",
+          "description": "Experimentální klasifikace potenciálně škodlivých nebo destruktivních operací.",
+          "codeRepository": "https://github.com/lambda-symbolics/lithoclast",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/lithoclast/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 9,
+          "name": "cl-colorist",
+          "description": "Stylování textu pomocí ANSI pro Common Lisp se zohledněním schopností terminálu.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-colorist",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 10,
+          "name": "cl-termdown",
+          "description": "Převádí Markdown na sémantické úseky pro terminál. Podporuje zalamování se zohledněním Unicode, seznamy, řádkové značky, tabulky, ohraničené bloky kódu a průběžné náhledy.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-termdown",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-termdown/blob/681f4bcf636b15761119f5dc57691b1cdf1eb376/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 11,
+          "name": "clinedi",
+          "description": "Přenosný terminálový řádkový editor s podporou Unicode.",
+          "codeRepository": "https://github.com/lambda-symbolics/clinedi",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 12,
+          "name": "colordiff",
+          "description": "Barevné porovnání koncových stavů se zvýrazněnou syntaxí pro terminály.",
+          "codeRepository": "https://github.com/lambda-symbolics/colordiff",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 13,
+          "name": "colorlisp",
+          "description": "Zvýrazňování syntaxe nezávislé na stylu pro aplikace v Common Lispu.",
+          "codeRepository": "https://github.com/lambda-symbolics/colorlisp",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 14,
+          "name": "lightfast",
+          "description": "Vazby na FLTK 1.4 pro Common Lisp s deterministickým flex layout enginem.",
+          "codeRepository": "https://github.com/lambda-symbolics/lightfast",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/mit"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 15,
+          "name": "sophisticated-clipboard",
+          "description": "Přístup ke schránce desktopového prostředí z Common Lispu, včetně textu a typovaných dat. Využívá rozhraní platformy bez nutnosti kompilovaného spojovacího kódu.",
+          "codeRepository": "https://github.com/lambda-symbolics/sophisticated-clipboard",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/sophisticated-clipboard/blob/756b65f4f8be18c786e2331de89708729df42bd4/COPYING"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 16,
+          "name": "clermaid",
+          "description": "Vykresluje diagramy Mermaid jako text v terminálu.",
+          "codeRepository": "https://github.com/lambda-symbolics/clermaid",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/clermaid/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 17,
+          "name": "lisp-em",
+          "description": "Omezený klient serverového socketu Emacsu pro Common Lisp.",
+          "codeRepository": "https://github.com/lambda-symbolics/lisp-em",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/lisp-em/blob/master/LICENSE"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 18,
+          "name": "cl-hashline",
+          "description": "Úpravy textu ukotvené k řádkům podle zaznamenané revize. Ověřuje kotvy a aplikuje dávky úprav podle původních čísel řádků.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-hashline",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-hashline/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 19,
+          "name": "cl-lsp",
+          "description": "Klient serverů Language Server Protocol komunikujících přes standardní vstup a výstup. Zahrnuje inicializaci, synchronizaci souborů UTF-8, požadavky JSON-RPC a diagnostiku push i pull.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-lsp",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-lsp/blob/9f459b8d3d41e6eeb82cae06159879cf7258701a/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 20,
+          "name": "cl-resources",
+          "description": "Zdroje s revizemi nezávislé na modelu oprávnění: rozpoznávání URI, pozorování, zjišťování dostupných operací a obnovitelné sady připravených změn.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-resources",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 21,
+          "name": "clasted",
+          "description": "Strukturální dotazy a plány přepisu s náhledem nad neměnnými snímky zdrojového kódu s volitelným backendem ast-grep.",
+          "codeRepository": "https://github.com/lambda-symbolics/clasted",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 22,
+          "name": "clifff",
+          "description": "Vazby pro Common Lisp a spravovaný worker pro vyhledávací knihovnu fff.",
+          "codeRepository": "https://github.com/lambda-symbolics/clifff",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 23,
+          "name": "daphne",
+          "description": "Relace Debug Adapter Protocol s rámováním, párováním požadavků a událostí, sémantickými operacemi a správou procesu adaptéru.",
+          "codeRepository": "https://github.com/lambda-symbolics/daphne",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 24,
+          "name": "lambda-debugger",
+          "description": "Živý debugger restartů Common Lispu s přenosnými snímky. Podporuje výběr restartu, opravy ve zdrojovém kódu, opakování operací, vracení hodnot a přerušení.",
+          "codeRepository": "https://github.com/lambda-symbolics/lambda-debugger",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/lambda-debugger/blob/713c4a64ad109eb4f511426c21ae422b18674c77/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 25,
+          "name": "org-templater",
+          "description": "Šablony dokumentů Org s interpolací klíčů a podmíněnými bloky. Vlastnosti nadpisů mohou řídit zahrnutí podstromu.",
+          "codeRepository": "https://github.com/lambda-symbolics/org-templater",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/org-templater/blob/918d456528474e880014fe8377e4810e4a55e6a9/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 26,
+          "name": "parenchek",
+          "description": "Kontrola vyváženosti oddělovačů pro Common Lisp, Scheme a Clojure.",
+          "codeRepository": "https://github.com/lambda-symbolics/parenchek",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 27,
+          "name": "surgeon",
+          "description": "Introspekce SBCL a vratné redefinice za běhu. Zahrnuje vyhledávání definovaných jmen, lambda seznamy, výběr restartů, vrácení definic a hledání zdrojových forem.",
+          "codeRepository": "https://github.com/lambda-symbolics/surgeon",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/surgeon/blob/4c3a5456049879ac79baccaf12c67969394aef88/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 28,
+          "name": "cheque",
+          "description": "Kontroluje pravidla a varování ve zdrojovém kódu Common Lispu a bezpečně opravuje jeho formátování.",
+          "codeRepository": "https://github.com/lambda-symbolics/cheque",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cheque/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 29,
+          "name": "lisp-layout",
+          "description": "Zkoumá zdrojový kód Common Lispu a zarovnává víceřádkové formy.",
+          "codeRepository": "https://github.com/lambda-symbolics/lisp-layout",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/lisp-layout/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 30,
+          "name": "cl-exec-sandbox",
+          "description": "Sandboxing externích procesů pro Common Lisp řízený pravidly.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-exec-sandbox",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 31,
+          "name": "cl-jobpond",
+          "description": "Omezený fond vláken Common Lispu pro spravované úlohy.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-jobpond",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 32,
+          "name": "cl-worktree",
+          "description": "Vlastněné, oddělené pracovní stromy Git a explicitní integrační primitiva.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-worktree",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 33,
+          "name": "image-daemon",
+          "description": "Komunikační a běhové protokoly pro démony obrazů Lispu s autentizovaným řízením přes loopback, omezenou velikostí paketů, časovými limity požadavků, identifikátory relací a terminálovými přenosy.",
+          "codeRepository": "https://github.com/lambda-symbolics/image-daemon",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/image-daemon/blob/4c9c78c98de110b540996f3580e22670504ac605/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 34,
+          "name": "ls-flock",
+          "description": "Poradní zámky souborů POSIX pomocí lockf. Zahrnuje zámky s vymezeným rozsahem platnosti a serializaci mutexem v rámci procesu pro vlákna zamykající stejnou cestu.",
+          "codeRepository": "https://github.com/lambda-symbolics/ls-flock",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/ls-flock/blob/ff7a6abbc53f069c13d9649232ade062409c12da/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 35,
+          "name": "sbcl-generations",
+          "description": "Kontrolní body živého obrazu SBCL v podobě číslovaných generací ověřených spuštěním.",
+          "codeRepository": "https://github.com/lambda-symbolics/sbcl-generations",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 36,
+          "name": "sbcl-workers",
+          "description": "Trvalé izolované workery SBCL a neměnné obrazy haldy.",
+          "codeRepository": "https://github.com/lambda-symbolics/sbcl-workers",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 37,
+          "name": "clockfree",
+          "description": "Souběžné primitivy pro linearizovatelné snapshoty, slučovací sloty a omezené vážené schránky.",
+          "codeRepository": "https://github.com/lambda-symbolics/clockfree",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/clockfree/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 38,
+          "name": "argo",
+          "description": "Kódování a dekódování JSON podle RFC 8259 s rozlišením hodnot false, null a prázdného pole. Volitelné limity omezují zpracování dokumentů.",
+          "codeRepository": "https://github.com/lambda-symbolics/argo",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/argo/blob/3658b947372fb19ae07aca65a439b63b0685ae47/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 39,
+          "name": "idsmall",
+          "description": "Krátké, snadno ručně zapisovatelné identifikátory Common Lispu s obnovitelnými časovými značkami.",
+          "codeRepository": "https://github.com/lambda-symbolics/idsmall",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 40,
+          "name": "setinka",
+          "description": "Vrstvená typovaná konfigurace prostřednictvím zdokumentovaných nastavení CLOS. Zahrnuje prioritu zdrojů, perzistenci, posluchače změn a aktualizace závislých nastavení.",
+          "codeRepository": "https://github.com/lambda-symbolics/setinka",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/setinka/blob/f896272b4bde04e09385a1f050604a4943525e74/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 41,
+          "name": "sexp-config",
+          "description": "Bezpečné načítání konfigurace v podobě S-výrazů omezené gramatikou pro Common Lisp.",
+          "codeRepository": "https://github.com/lambda-symbolics/sexp-config",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 42,
+          "name": "sexp-store",
+          "description": "Čitelné soubory stavu Common Lispu odolné vůči pádu.",
+          "codeRepository": "https://github.com/lambda-symbolics/sexp-store",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 43,
+          "name": "structlisp",
+          "description": "Přenosné datové struktury v ANSI Common Lispu: oboustranné fronty, omezené sestavovače posloupností, haldy, uspořádané mapy, cache, řetězcové indexy a kolekce celočíselných intervalů.",
+          "codeRepository": "https://github.com/lambda-symbolics/structlisp",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/structlisp/blob/0a276cd18f6d85576de7d761d96e40a34667b8b7/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 44,
+          "name": "prezdivka",
+          "description": "Generuje čitelné dvouslovné názvy.",
+          "codeRepository": "https://github.com/lambda-symbolics/prezdivka",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/prezdivka/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 45,
+          "name": "sito",
+          "description": "Přibližné vyhledávání krátkých řetězců.",
+          "codeRepository": "https://github.com/lambda-symbolics/sito",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/sito/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 46,
+          "name": "cl-rfc8252",
+          "description": "OAuth přes prohlížeč pro nainstalované aplikace s S256 PKCE, přesměrováním na IPv4 loopback a výměnou autorizačního kódu. Integruje se s úložištěm přihlašovacích údajů cl-rfc8628.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-rfc8252",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-rfc8252/blob/b9affbd04c12e2adac4a2403f60a3a2802f9ac45/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 47,
+          "name": "cl-rfc8628",
+          "description": "Autorizace zařízení OAuth 2.0 prostřednictvím protokolu CLOS s nahraditelnými operacemi HTTP, hodin, prohlížeče a uspání a s úložištěm přihlašovacích údajů.",
+          "codeRepository": "https://github.com/lambda-symbolics/cl-rfc8628",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/cl-rfc8628/blob/dea112d1bf2750a52c52f33344157af7b9f4f6f8/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 48,
+          "name": "fetch-gist",
+          "description": "Načítá webové stránky přes HTTP a převádí HTML na Markdown. Pro požadavky používá Dexador a pro parsování HTML Plump.",
+          "codeRepository": "https://github.com/lambda-symbolics/fetch-gist",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/fetch-gist/blob/master/LICENSE"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 49,
+          "name": "lispolar",
+          "description": "Klient Common Lispu pro pokladny, zákaznické portály a webhooky Polar.sh.",
+          "codeRepository": "https://github.com/lambda-symbolics/lispolar",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://opensource.org/license/isc-license-txt"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 50,
+          "name": "llh2",
+          "description": "Podpora nezabezpečeného HTTP/2: rámce, HPACK, řízení toku a h2c.",
+          "codeRepository": "https://github.com/lambda-symbolics/llh2",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/lambda-symbolics/llh2/blob/master/LICENSE.lisp"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 51,
+          "name": "COLL",
+          "description": "Konfigurovatelná rodina softwarových licencí vyjádřená jako asociační seznam Common Lispu.",
+          "codeRepository": "https://github.com/luciusmagn/COLL",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "position": 52,
+          "name": "ls-compat",
+          "description": "Přenosová vrstva pro Common Lisp napříč SBCL, Clozure CL a ECL.",
+          "codeRepository": "https://github.com/lambda-symbolics/ls-compat",
+          "programmingLanguage": "Common Lisp",
+          "license": "https://github.com/luciusmagn/COLL"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/libraries">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/libraries">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/libraries">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přejít k obsahu</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/libraries?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/libraries?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#registry">Knihovny</a></li>
+            <li><a href="https://autolith.org">Autolith</a></li>
+            <li><a href="/cs/cclsh">CCLSH</a></li>
+            <li><a href="https://github.com/lambda-symbolics">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="page-open" aria-label="Knihovny Common Lispu">
+        <h1>Knihovny Common Lispu</h1>
+        <p class="lede">
+          Přehled balíčků vyvíjených společností Lambda Symbolics OÜ za přispění
+          přátel a spolupracovníků. Tyto open source knihovny jsou aktivně
+          udržované a vhodné pro obecné použití ve svých oblastech.
+        </p>
+      </section>
+
+      <section class="doc-section registry-section" id="registry" aria-labelledby="ai-and-agents-title">
+        <h2 id="ai-and-agents-title">Umělá inteligence a agenti</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>agentcomms</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/agentcomms">lambda-symbolics/agentcomms</a>
+            </header>
+            <p>
+              Agent Client Protocol v1 nad JSON-RPC s oddělením zpráv novým řádkem. Zahrnuje párování požadavků, jejich rušení, vyjednávání schopností a kanály přes standardní vstup a výstup nebo uvnitř procesu.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-llm-provider-api</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-llm-provider-api">lambda-symbolics/cl-llm-provider-api</a>
+            </header>
+            <p>
+              Protokoly, hodnotové typy a síťoví klienti pro poskytovatele jazykových modelů. Zahrnuje sestavování kontextu, kontrakty strukturovaného výstupu, rozpočty inference a kontexty adresované podle obsahu.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-skills</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-skills">lambda-symbolics/cl-skills</a>
+            </header>
+            <p>
+              Vyhledávání, validace a čtení opakovaně použitelných Agent Skills. Podporuje adresáře SKILL.md a omezený nativní formát SKILL.sexp.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>clinker-transcript</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clinker-transcript">lambda-symbolics/clinker-transcript</a>
+            </header>
+            <p>
+              Typované přepisy poskytovatelů pro Responses a Chat Completions s konstruktory, kanonizací, kontrolními body kompakce a záznamy volání vykonaných serverem.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>mcparen</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/mcparen">lambda-symbolics/mcparen</a>
+            </header>
+            <p>
+              Poměrně úplný klient Model Context Protocol implementovaný v Common Lispu.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>yolokuva</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/yolokuva">lambda-symbolics/yolokuva</a>
+            </header>
+            <p>
+              Připravuje místní obrázky pro prompty multimodálních modelů. Podle úvodních bajtů rozpoznává PNG, JPEG, GIF a WebP, upravuje je podle velikostních limitů poskytovatele a kóduje do datových URL.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>datalisp</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/datalisp">lambda-symbolics/datalisp</a>
+            </header>
+            <p>
+              Typované pravidlové odvozování pro Common Lisp se schématy predikátů, odvozenými fakty, dotazy a cestami důkazů.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>lithoclast</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lithoclast">lambda-symbolics/lithoclast</a>
+            </header>
+            <p>
+              Experimentální klasifikace potenciálně škodlivých nebo destruktivních operací.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="terminal-and-desktop" aria-labelledby="terminal-and-desktop-title">
+        <h2 id="terminal-and-desktop-title">Terminálová a desktopová rozhraní</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-colorist</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-colorist">lambda-symbolics/cl-colorist</a>
+            </header>
+            <p>
+              Stylování textu pomocí ANSI bez závislostí, které automaticky zjišťuje možnosti terminálu a přizpůsobuje jim grafický výstup.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-termdown</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-termdown">lambda-symbolics/cl-termdown</a>
+            </header>
+            <p>
+              Převádí Markdown na sémantické úseky pro terminál, se zalamováním zohledňujícím Unicode, seznamy, řádkovým značkováním, tabulkami, bloky kódu a průběžnými náhledy.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>clinedi</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clinedi">lambda-symbolics/clinedi</a>
+            </header>
+            <p>
+              Přenositelný terminálový editor řádku se znalostí Unicode: pohyb po grafémových shlucích, doplňování, zvýrazňování, trvalá historie a průběžné návrhy.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>colordiff</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/colordiff">lambda-symbolics/colordiff</a>
+            </header>
+            <p>
+              Barevné rozdíly koncových stavů se zvýrazněním syntaxe pro terminál. Porovnává celé dokumenty a vykresluje jeden omezený blok změn.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>colorlisp</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/colorlisp">lambda-symbolics/colorlisp</a>
+            </header>
+            <p>
+              Zvýrazňování syntaxe nezávislé na stylu pro aplikace v Common Lispu. Jedna nativní knihovna pro mnoho jazyků; hostitel dodává barvy a knihovna úseky.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>lightfast</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lightfast">lambda-symbolics/lightfast</a>
+            </header>
+            <p>
+              Malé přímočaré vazby Common Lispu pro FLTK 1.4 a deterministický flexový rozvrhovací engine pro vnořené řádky a sloupce. Volitelně počítá rozložení odděleně od widgetů.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>sophisticated-clipboard</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sophisticated-clipboard">lambda-symbolics/sophisticated-clipboard</a>
+            </header>
+            <p>
+              Přístup ke schránce desktopového prostředí z Common Lispu včetně textu a typovaných dat. Využívá rozhraní platformy bez nutnosti kompilovaného spojovacího kódu.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>clermaid</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clermaid">lambda-symbolics/clermaid</a>
+            </header>
+            <p>
+              Vykresluje diagramy Mermaid jako text v terminálu.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>lisp-em</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lisp-em">lambda-symbolics/lisp-em</a>
+            </header>
+            <p>
+              Omezený klient serverového socketu Emacsu pro Common Lisp.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="source-and-documents" aria-labelledby="source-and-documents-title">
+        <h2 id="source-and-documents-title">Nástroje pro zdrojový kód a dokumenty</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-hashline</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-hashline">lambda-symbolics/cl-hashline</a>
+            </header>
+            <p>
+              Úpravy textu ukotvené k řádkům pozorované revize. Ověřuje kotvy a aplikuje dávky úprav podle původních čísel řádků.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-lsp</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-lsp">lambda-symbolics/cl-lsp</a>
+            </header>
+            <p>
+              Klient pro servery Language Server Protocol komunikující přes standardní vstup a výstup. Zahrnuje inicializaci, synchronizaci souborů UTF-8, požadavky JSON-RPC a diagnostiku push i pull.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-resources</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-resources">lambda-symbolics/cl-resources</a>
+            </header>
+            <p>
+              Prostředky s revizemi nezávislé na oprávněních: řešení URI, pozorování, zjišťování operací a obnovitelné připravené sady změn.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>clasted</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clasted">lambda-symbolics/clasted</a>
+            </header>
+            <p>
+              Strukturální dotazy a plány úprav s náhledem nad neměnnými snímky zdrojového kódu, s volitelným backendem ast-grep.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>clifff</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clifff">lambda-symbolics/clifff</a>
+            </header>
+            <p>
+              Vazby a spravovaný worker pro vyhledávací knihovnu <a href="https://github.com/dmtrKovalenko/fff">fff</a>. Při vzácném selhání fff lze worker automaticky restartovat.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>daphne</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/daphne">lambda-symbolics/daphne</a>
+            </header>
+            <p>
+              Relace Debug Adapter Protocol s rámováním, párováním požadavků a událostí, sémantickými operacemi a správou procesu adaptéru.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>lambda-debugger</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lambda-debugger">lambda-symbolics/lambda-debugger</a>
+            </header>
+            <p>
+              Živý restartový debugger Common Lispu s přenositelnými snímky. Podporuje výběr restartu, opravy ve zdrojovém kódu, opakování operací, vracení hodnot a přerušení.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>org-templater</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/org-templater">lambda-symbolics/org-templater</a>
+            </header>
+            <p>
+              Šablony dokumentů Org s interpolací klíčů a podmíněnými bloky. Vlastnosti nadpisů mohou řídit zahrnutí podstromu.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>parenchek</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/parenchek">lambda-symbolics/parenchek</a>
+            </header>
+            <p>
+              Kontrola chybějících a nesprávně spárovaných oddělovačů v Common Lispu, Scheme a Clojure. Hlásí neočekávané uzavírací a neuzavřené otevírací oddělovače včetně řádku a sloupce.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>surgeon</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/surgeon">lambda-symbolics/surgeon</a>
+            </header>
+            <p>
+              Introspekce SBCL a vratné redefinice za běhu. Zahrnuje vyhledávání definovaných jmen, lambda seznamy, výběr restartu, vrácení definic a určení polohy zdrojového formuláře.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>cheque</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cheque">lambda-symbolics/cheque</a>
+            </header>
+            <p>
+              Kontroluje pravidla a varování ve zdrojovém kódu Common Lispu a bezpečně opravuje jeho formátování.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>lisp-layout</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lisp-layout">lambda-symbolics/lisp-layout</a>
+            </header>
+            <p>
+              Zkoumá zdrojový kód Common Lispu a zarovnává víceřádkové formy.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="processes-and-images" aria-labelledby="processes-and-images-title">
+        <h2 id="processes-and-images-title">Procesy a obrazy</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-exec-sandbox</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-exec-sandbox">lambda-symbolics/cl-exec-sandbox</a>
+            </header>
+            <p>
+              Sandbox pro externí procesy řízený pravidly. Pravidla určují, co mohou podřízené procesy číst, zapisovat a kam se mohou připojit.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-jobpond</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-jobpond">lambda-symbolics/cl-jobpond</a>
+            </header>
+            <p>
+              Omezený fond vláken pro spravované úlohy. Rušení, časové limity, průběh a právě jeden konečný výsledek na úlohu.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-worktree</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-worktree">lambda-symbolics/cl-worktree</a>
+            </header>
+            <p>
+              Vlastněné odpojené pracovní stromy Gitu a explicitní integrační primitiva.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>image-daemon</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/image-daemon">lambda-symbolics/image-daemon</a>
+            </header>
+            <p>
+              Komunikační a běhové protokoly pro démony obrazů Lispu s autentizovaným řízením přes loopback, omezenou velikostí paketů, časovými limity požadavků, identifikátory relací a terminálovými přenosy.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>ls-flock</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/ls-flock">lambda-symbolics/ls-flock</a>
+            </header>
+            <p>
+              Poradní souborové zámky POSIX prostřednictvím lockf. Zahrnuje zámky s vymezeným rozsahem a serializaci mutexem pro celý proces při zamykání stejné cesty z více vláken.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>sbcl-generations</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sbcl-generations">lambda-symbolics/sbcl-generations</a>
+            </header>
+            <p>
+              Vytváření kontrolních bodů živého obrazu SBCL bez zastavení. Číslované generace se před zveřejněním ověřují zkušebním spuštěním; můžete vybrat, která se spustí příště.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>sbcl-workers</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sbcl-workers">lambda-symbolics/sbcl-workers</a>
+            </header>
+            <p>
+              Trvalé izolované pracovní procesy SBCL a neměnné obrazy haldy. Dlouhodobé pomocné procesy přežívají jednotlivé úlohy a lze je obnovit ze známého funkčního obrazu.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>clockfree</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/clockfree">lambda-symbolics/clockfree</a>
+            </header>
+            <p>
+              Souběžné primitivy pro linearizovatelné snapshoty, slučovací sloty a omezené vážené schránky.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="data-and-configuration" aria-labelledby="data-and-configuration-title">
+        <h2 id="data-and-configuration-title">Data a konfigurace</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>argo</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/argo">lambda-symbolics/argo</a>
+            </header>
+            <p>
+              Kódování a dekódování JSON podle RFC 8259 s rozlišením hodnot false, null a prázdného pole. Volitelné limity omezují zpracování dokumentů.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>idsmall</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/idsmall">lambda-symbolics/idsmall</a>
+            </header>
+            <p>
+              Krátké identifikátory snadné pro ruční zápis s vratně promíchaným časovým razítkem. Sedm znaků Base58, které se snadno čtou nahlas i píší.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>setinka</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/setinka">lambda-symbolics/setinka</a>
+            </header>
+            <p>
+              Vrstvená typovaná konfigurace prostřednictvím zdokumentovaných nastavení CLOS. Zahrnuje prioritu zdrojů, ukládání, sledování změn a aktualizace závislých nastavení.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>sexp-config</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sexp-config">lambda-symbolics/sexp-config</a>
+            </header>
+            <p>
+              Čtení konfigurace v podobě S-výrazů bez vyhodnocování. Gramatika určuje povolený slovník a meze; vše ostatní se odmítá.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>sexp-store</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sexp-store">lambda-symbolics/sexp-store</a>
+            </header>
+            <p>
+              Stavové soubory odolné proti pádu uložené jako čitelné S-výrazy. Hodí se k vytváření záznamů akcí ve formě S-výrazů, třeba pro clankera.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>structlisp</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/structlisp">lambda-symbolics/structlisp</a>
+            </header>
+            <p>
+              Přenositelné datové struktury v ANSI Common Lispu: oboustranné fronty, nástroje pro sestavování omezených sekvencí, haldy, uspořádané mapy, cache, řetězcové indexy a kolekce celočíselných intervalů.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>prezdivka</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/prezdivka">lambda-symbolics/prezdivka</a>
+            </header>
+            <p>
+              Generuje čitelné dvouslovné názvy.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>sito</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/sito">lambda-symbolics/sito</a>
+            </header>
+            <p>
+              Přibližné vyhledávání krátkých řetězců.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="web-and-authentication" aria-labelledby="web-and-authentication-title">
+        <h2 id="web-and-authentication-title">Web a autentizace</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-rfc8252</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-rfc8252">lambda-symbolics/cl-rfc8252</a>
+            </header>
+            <p>
+              OAuth v prohlížeči pro nainstalované aplikace s S256 PKCE, přesměrováním přes IPv4 loopback a výměnou autorizačního kódu. Integruje se s úložištěm přihlašovacích údajů cl-rfc8628.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>cl-rfc8628</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/cl-rfc8628">lambda-symbolics/cl-rfc8628</a>
+            </header>
+            <p>
+              Autorizace zařízení OAuth 2.0 prostřednictvím protokolu CLOS s nahraditelnými operacemi pro HTTP, hodiny, prohlížeč a čekání a s úložištěm přihlašovacích údajů.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>fetch-gist</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/fetch-gist">lambda-symbolics/fetch-gist</a>
+            </header>
+            <p>
+              Načítá webové stránky přes HTTP a převádí HTML na Markdown. Pro požadavky používá Dexador a pro analýzu HTML Plump.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>lispolar</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/lispolar">lambda-symbolics/lispolar</a>
+            </header>
+            <p>
+              Klient Common Lispu pro Polar.sh: relace pokladny, URL odkazů na pokladnu, relace zákaznického portálu a ověřování podpisů Standard Webhooks.
+            </p>
+          </article>
+          <article class="product">
+            <header class="product-head">
+              <h3>llh2</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/llh2">lambda-symbolics/llh2</a>
+            </header>
+            <p>
+              Podpora nezabezpečeného HTTP/2: rámce, HPACK, řízení toku a h2c.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section registry-section" id="portability-and-licensing" aria-labelledby="portability-and-licensing-title">
+        <h2 id="portability-and-licensing-title">Přenositelnost a licence</h2>
+
+        <div class="duo">
+          <article class="product">
+            <header class="product-head">
+              <h3>COLL</h3>
+              <a class="service-link" href="https://github.com/luciusmagn/COLL">luciusmagn/COLL</a>
+            </header>
+            <p>
+              Konfigurovatelná rodina licencí, jejíž závazné podmínky jsou v Common Lispu. Výběrem podmínek lze vytvořit varianty od FOSS po proprietární.
+            </p>
+          </article>
+
+          <article class="product">
+            <header class="product-head">
+              <h3>ls-compat</h3>
+              <a class="service-link" href="https://github.com/lambda-symbolics/ls-compat">lambda-symbolics/ls-compat</a>
+            </header>
+            <p>
+              Portabilní rozhraní pro aplikace v Common Lispu, které usnadňuje přenos projektů mezi SBCL, CCL a obvykle i ECL. Upřímně je to různorodá směs a řada knihoven La-Sy na ní závisí.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">já</a></p>
+        <p>Knihovny · Aktualizováno 10. října 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -7,14 +7,14 @@ gray. `paper.css` is the implementation canon.
 ## Stack
 
 - Hand-written HTML and one stylesheet (`paper.css`)
-- No build step; small scripts handle the homepage language choice and the Autolith demo
+- No build step; small scripts handle language choice and the Autolith demo
 - Local self-hosted "Times New Roman" fonts included in `fonts/`
 - Vercel static hosting (`vercel.json`)
 
 ## Files
 
 - `index.html`: company page
-- `cs.html`: Czech company page; `language.js` selects it for Czech browser preferences and remembers a manual choice
+- `cs/`: Czech versions of the company, product, service, and blog pages
 - `cclsh.html`: CCLSH product page
 - `autolith.html`: Autolith product page
 - `autolith.png`: paper-colored, 1-bit dithered Autolith mascot
@@ -33,9 +33,9 @@ gray. `paper.css` is the implementation canon.
 python3 -m http.server 4173
 ```
 
-Then open `http://localhost:4173`. The production host resolves clean URLs such
-as `/cs` to HTML files. Python's preview server uses file names instead, so open
-`/cs.html` for the Czech page.
+Then open `http://localhost:4173`. The production host resolves clean URLs to
+HTML files. Python's preview server uses file names instead, so open
+`/cs/index.html` for the Czech homepage and add `.html` for other pages.
 
 Check language selection with `node tools/check-language.js`.
 

@@ -50,13 +50,34 @@ assert.equal(visit("/", ["en"], storage), "/cs");
 assert.equal(visit("/cs", ["en"], {}), null);
 assert.equal(visit("/?lang=en", ["cs"], {}, true), null);
 assert.equal(visit("/", ["cs"], {}, true), "/cs");
+assert.equal(visit("/cclsh?foo=bar#install", ["cs"], {}), "/cs/cclsh?foo=bar#install");
+assert.equal(visit("/blog/index.html", ["cs"], {}), "/cs/blog");
+assert.equal(visit("/blog/symbolic-ai-for-fun-and-profit", ["cs"], {}), "/cs/blog/symbolic-ai-for-fun-and-profit");
+assert.equal(visit("/autolith/docs", ["cs"], {}), null);
+assert.equal(visit("/cs/cclsh", ["en"], {}), null);
+assert.equal(visit("/cclsh?lang=en", ["cs"], {}, true), null);
 
-for (const [file, language, active] of [["index.html", "en", "EN"], ["cs.html", "cs", "CZ"]]) {
-  const html = fs.readFileSync(path.join(root, file), "utf8");
-  assert.match(html, new RegExp(`<html lang="${language}">`));
-  assert.match(html, /<script src="\/language\.js"><\/script>/);
-  assert.match(html, /href="\/\?lang=en"/);
-  assert.match(html, /href="\/cs\?lang=cs"/);
-  assert.match(html, new RegExp(`aria-current="page">${active}<`));
+const pages = [
+  ["/", "index.html", "cs/index.html"],
+  ...["cclsh", "waytemp", "orfeus", "world-peace", "libraries", "rust-course", "lisp-repair", "lukas"]
+    .map(name => [`/${name}`, `${name}.html`, `cs/${name}.html`]),
+  ["/blog", "blog/index.html", "cs/blog/index.html"],
+  ...["symbolic-ai-for-fun-and-profit", "symbolic-reasoning-in-contemporary-practice"]
+    .map(name => [`/blog/${name}`, `blog/${name}.html`, `cs/blog/${name}.html`]),
+];
+
+for (const [route, english, czech] of pages) {
+  const csRoute = route === "/" ? "/cs" : `/cs${route}`;
+  for (const [file, language, active] of [[english, "en", "EN"], [czech, "cs", "CZ"]]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    assert.ok(html.includes(`<html lang="${language}">`), file);
+    assert.ok(html.includes('<script src="/language.js?v=2"></script>'), file);
+    assert.ok(html.includes(`href="${route}?lang=en"`), file);
+    assert.ok(html.includes(`href="${csRoute}?lang=cs"`), file);
+    assert.ok(html.includes(`aria-current="page">${active}<`), file);
+    assert.ok(html.includes(`hreflang="cs" href="https://lambda-symbolics.com${csRoute}"`), file);
+  }
+  assert.equal(visit(route, ["cs-CZ"], {}), csRoute, route);
+  assert.equal(visit(route, ["en"], {}), null, route);
 }
 console.log("Language selection checks passed.");

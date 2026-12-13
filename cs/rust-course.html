@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurz Rustu · Lambda Symbolics OÜ</title>
+    <meta
+      name="description"
+      content="Živý kurz Rustu od Lambda Symbolics zaměřený na projekt. Při tvorbě emulátoru Game Boye se naučíte vlastnictví, životnosti, práci s chybami, testování a optimalizaci výkonu."
+    >
+    <link rel="canonical" href="https://lambda-symbolics.com/cs/rust-course">
+
+    <meta property="og:title" content="Kurz Rustu · Lambda Symbolics OÜ">
+    <meta
+      property="og:description"
+      content="Naučte se systémové programování v Rustu při tvorbě emulátoru Game Boye. Termíny budou oznámeny."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lambda-symbolics.com/cs/rust-course">
+    <meta property="og:image" content="https://lambda-symbolics.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Lambda Symbolics OÜ">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@LukasHozda">
+    <meta name="twitter:title" content="Kurz Rustu · Lambda Symbolics OÜ">
+    <meta
+      name="twitter:description"
+      content="Naučte se systémové programování v Rustu při tvorbě emulátoru Game Boye. Termíny budou oznámeny."
+    >
+    <meta name="twitter:image" content="https://lambda-symbolics.com/og.png">
+
+    <link rel="icon" href="/logo/ls-favicon.svg" type="image/svg+xml">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Kurz systémového programování v Rustu: vytvořte emulátor Game Boye",
+      "description": "Živý kurz Rustu od Lambda Symbolics zaměřený na projekt. Účastníci vytvoří emulátor Game Boye a naučí se vlastnictví, životnosti, práci s chybami, testování a optimalizaci výkonu.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Lambda Symbolics OÜ",
+        "url": "https://lambda-symbolics.com"
+      },
+      "courseMode": "online",
+      "educationalLevel": "středně pokročilí",
+      "inLanguage": "en"
+    }
+    </script>
+
+    <link rel="stylesheet" href="/paper.css?v=language-2">
+    <link rel="alternate" hreflang="en" href="https://lambda-symbolics.com/rust-course">
+    <link rel="alternate" hreflang="cs" href="https://lambda-symbolics.com/cs/rust-course">
+    <link rel="alternate" hreflang="x-default" href="https://lambda-symbolics.com/rust-course">
+    <script src="/language.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+
+    <header class="shell home-header">
+      <nav class="language-switch" aria-label="Jazyk">
+        <a href="/rust-course?lang=en" lang="en" hreflang="en">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cs/rust-course?lang=cs" lang="cs" hreflang="cs" aria-current="page">CZ</a>
+      </nav>
+      <div class="letterhead">
+        <a class="wordmark" href="/cs"><img src="/logo/ls-wordmark.svg" alt="Lambda Symbolics" width="110" height="31"></a>
+        <nav class="site-nav" aria-label="Hlavní navigace">
+          <ul class="site-nav-list">
+            <li><a href="#approach">Přístup</a></li>
+            <li><a href="#details">Podrobnosti</a></li>
+            <li><a href="#registration">Registrace</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="shell">
+      <section class="hero" aria-label="Kurz">
+        <div class="hero-copy">
+          <h1>Vytvořte emulátor Game Boye v Rustu.</h1>
+          <p class="lede">
+            Desetitýdenní živý online kurz pro nadšené programátory, kteří se chtějí
+              naučit Rust v praxi. Při práci na projektu společně projdeme Rust
+              a vytvoříte si emulátor Game Boye, kterým můžete obohatit své portfolio.
+          </p>
+          <div class="actions">
+            <a class="button" href="mailto:contact@lambda-symbolics.com?subject=Rust%20course%20interest">Mám zájem</a>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="window-titlebar">Kurz Rustu · Vlastnosti</div>
+          <div class="window-body">
+            <dl class="property-sheet">
+              <dt>Formát</dt>
+              <dd>Desetitýdenní živý kurz · 20 setkání</dd>
+              <dt>Termíny</dt>
+              <dd>Termíny budou oznámeny</dd>
+              <dt>Jazyk</dt>
+              <dd>Angličtina</dd>
+              <dt>Projekt</dt>
+              <dd>Emulátor Game Boye</dd>
+              <dt>Úroveň</dt>
+              <dd>Mírně pokročilí programátoři</dd>
+              <dt>Lektor</dt>
+              <dd>Lukáš Hozda</dd>
+              <dt>Stav</dt>
+              <dd>V přípravě</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="approach" aria-labelledby="approach-title">
+        <div class="duo">
+          <div class="window">
+            <div class="window-titlebar">Proč Game Boy?</div>
+            <div class="window-body">
+              <table>
+                <tbody>
+                  <tr>
+                    <th scope="row">Vlastnictví a typy</th>
+                    <td>Vlastnictví, vypůjčování, životnosti a traity jsou základní koncepty, s nimiž můžeme vytvářet elegantní a efektivní abstrakce a dát emulátoru přehlednou a systematickou strukturu.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Skutečný stroj</th>
+                    <td>Při tvorbě emulátoru máme konkrétní důvod zabývat se rozložením paměti, bajty, bitovými příznaky, instrukčními cykly a deterministickými testy.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trvalý výsledek</th>
+                    <td>Z kurzu si odnesete projekt, na kterém ukážete systémové myšlení, typované zpracování chyb, testování, dokumentaci a udržovatelný kód v Rustu.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="approach-title">Přístup</h2>
+            <p>
+              Kurz se točí kolem kódu, který musí zpracovávat bajty, zachovávat
+              invarianty, vysvětlovat chyby a běžet dostatečně rychle, aby to stálo za to.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="details" aria-labelledby="details-title">
+        <h2 id="details-title">Podrobnosti</h2>
+        <div class="duo">
+          <div>
+            <h3>Pro koho je kurz určen</h3>
+            <ul>
+              <li>Programátorům backendu, embedded systémů, full-stack aplikací nebo vývojářských nástrojů, kteří už znají alespoň jeden programovací jazyk.</li>
+              <li>Vývojářům, kterým se nedaří do Rustu pořádně proniknout. Pomůžeme vám překonat počáteční obtíže při učení.</li>
+              <li>Studentům, kteří se chtějí naučit nový jazyk a zároveň vytvořit zajímavý projekt do svého začínajícího portfolia.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Co kurz zahrnuje</h3>
+            <ul>
+              <li>Živá online setkání s prostorem pro přímé dotazy a revizi kódu.</li>
+              <li>Cvičení navázaná na projekt emulátoru.</li>
+              <li>Srozumitelné poznámky a referenční materiály ke každému modulu.</li>
+              <li>Studijní materiály a kód, které vám zůstanou napořád.</li>
+              <li>Volitelné zahřívací cvičení ve stylu CHIP-8, pokud bude skupina chtít pozvolnější úvod do emulace.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="registration" aria-labelledby="registration-title">
+        <h2 id="registration-title">Registrace</h2>
+        <p>
+          Kurz nezávisle připravuje Lambda Symbolics. Termíny, cenu
+          a velikost skupiny oznámíme samostatně.
+        </p>
+        <p>
+          Pokud chcete dostat zprávu o otevření kurzu, pošlete nám krátký e-mail.
+        </p>
+        <div class="actions">
+          <a class="button" href="mailto:contact@lambda-symbolics.com?subject=Rust%20course%20interest">Mám zájem</a>
+          <a class="button" href="/cs">Stránka společnosti</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <div class="colophon">
+        <p>© 2026 Lambda Symbolics OÜ · <a href="/cs/lukas">o mně</a></p>
+        <p>Aktualizováno 5. července 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>
