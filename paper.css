@@ -1,6 +1,6 @@
 /* Lambda Symbolics · Interlisp Paper stylesheet.
    Black ink on one gentle off-white substrate. No second surface color,
-   no flat gray, no solid shadows, no JavaScript. */
+   no flat gray, no solid shadows. */
 
 @font-face {
   font-family: "Times New Roman";
@@ -147,6 +147,37 @@ body {
 }
 
 /* -- Letterhead header -- */
+
+/* A quiet language selector above the homepage letterhead. */
+.home-header {
+  position: relative;
+}
+
+.language-switch {
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 14px var(--font-mono);
+  color: var(--ink);
+  opacity: 0.65;
+}
+
+.language-switch a {
+  display: inline-block;
+  padding: 4px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.language-switch a:hover,
+.language-switch a:focus-visible,
+.language-switch a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+}
 
 .letterhead {
   display: flex;
